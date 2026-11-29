@@ -1,0 +1,16 @@
+Line_Max_Amp = np.zeros((len(Linenames)))
+for iline, line in enumerate(Linenames):
+        DSSCircuit.SetActiveElement('line.%s' %(line))
+        amp_rate = DSSCircuit.ActiveElement.NormalAmps
+        Line_Max_Amp[iline] = max(DSSCircuit.ActiveElement.CurrentsMagAng[0:12:2])/amp_rate
+
+#Creat e figure
+plt.figure(figsize=(4,2))
+plt.title('Lines Amps Loading (Maximun of the three phases)',fontsize=9)
+plt.scatter(Linenames,Line_Max_Amp, s=10)
+plt.ylabel("pu",fontsize="small")
+plt.xticks(rotation=90)
+plt.xticks(fontsize=8)
+plt.yticks(fontsize=8)
+plt.ylim(min(Line_Max_Amp)-0.5, max(Line_Max_Amp) + 0.5)
+plt.show()

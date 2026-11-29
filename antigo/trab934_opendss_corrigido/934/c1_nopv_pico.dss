@@ -1,0 +1,36 @@
+! ! CENARIO 1: sem PV, cargas em 100% do pico (daily)
+! Saidas em D:\projetos\opendss\trab\934\resultados\c1_nopv_pico
+Clear
+Set DefaultBaseFrequency=60
+Set DataPath=D:\projetos\opendss\trab\934
+
+Redirect ieee37.dss
+Redirect loadshapes.dss
+
+! aplica o perfil diario a TODAS as cargas (correcao da professora)
+BatchEdit Load.* daily=LoadProfile
+
+Set Loadmult=1.0
+Set VoltageBases = "230,4.8,0.48"
+CalcVoltageBases
+
+New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
+New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
+
+Set mode=daily
+Set number=24
+Set Stepsize=1h
+
+Set DemandInterval=true
+Set overloadreport=true
+Set voltexceptionreport=true
+Set DIVerbose=true
+Solve
+CloseDI
+
+Set DataPath=D:\projetos\opendss\trab\934\resultados\c1_nopv_pico
+Export Voltages voltages.csv
+Export Overloads overloads.csv
+Export Losses losses.csv
+Export Generators generators.csv
+Export monitors all

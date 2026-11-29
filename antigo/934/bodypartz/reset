@@ -1,0 +1,9 @@
+DSSText.Command = 'reset'
+
+DSSText.Command = 'Compile ' + mydir + '/ieee37.dss'
+
+Elenames = DSSCircuit.AllElementNames
+Loadnames = DSSCircuit.Loads.AllNames
+Busnames = DSSCircuit.AllBusNames
+Trafonames = DSSCircuit.Transformers.AllNames
+Linenames = DSSCircuit.Lines.AllNames

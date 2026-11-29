@@ -1,0 +1,32 @@
+//DSS file that models the IEEE 13 Node test feeder
+clear
+
+Set DefaultBaseFrequency=60
+
+!Vsource and circuit basics
+redirect IEEE13_circuit
+
+!TRANSFORMERS
+redirect IEEE13_transformers
+ 
+!VOLTAGE REGULATORS (RegControl)
+redirect IEEE13_regulators
+
+!CAPACITORS
+redirect IEEE13_capacitors 
+
+!LOADS
+redirect IEEE13_loads
+ 
+!LINECODES
+redirect IEEE13_linecodes
+
+!LINES
+redirect IEEE13_lines
+ 
+!SWITCHES
+redirect IEEE13_switches
+ 
+!PER UNIT SETTINGS
+redirect IEEE13_basevolt
+

@@ -1,0 +1,45 @@
+! PARTE II - ABORDAGEM 2: armazenamento DISTRIBUIDO
+! 4 baterias menores junto aos PV de maior injecao (728, 733, 737, 740).
+! Mesma capacidade agregada: 4 x 75 kW / 300 kWh = 300 kW / 1200 kWh.
+
+Clear
+Set DefaultBaseFrequency=60
+Set DataPath=D:\projetos\opendss\trab\934\resultados\bess_distribuido
+
+Redirect ieee37.dss
+Redirect loadshapes.dss
+Redirect pvsystem.dss
+
+BatchEdit Load.* daily=LoadProfile
+New Storage.BESS_D1 phases=3 bus1=728.1.2.3 kv=4.8 conn=delta pf=1 kWrated=75 kWhrated=300 %stored=100 %reserve=20 effcurve=Effic state=idling dispmode=follow model=1 daily=BESS_daily
+Set Loadmult=1
+New Storage.BESS_D2 phases=3 bus1=733.1.2.3 kv=4.8 conn=delta pf=1 kWrated=75 kWhrated=300 %stored=100 %reserve=20 effcurve=Effic state=idling dispmode=follow model=1 daily=BESS_daily
+Set VoltageBases = "230,4.8,0.48"
+New Storage.BESS_D3 phases=3 bus1=737.1.2.3 kv=4.8 conn=delta pf=1 kWrated=75 kWhrated=300 %stored=100 %reserve=20 effcurve=Effic state=idling dispmode=follow model=1 daily=BESS_daily
+CalcVoltageBases
+New Storage.BESS_D4 phases=3 bus1=740.1.2.3 kv=4.8 conn=delta pf=1 kWrated=75 kWhrated=300 %stored=100 %reserve=20 effcurve=Effic state=idling dispmode=follow model=1 daily=BESS_daily
+New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
+New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
+
+Set mode=daily
+Set number=24
+Set Stepsize=1h
+Set DemandInterval=true
+Set overloadreport=true
+Set voltexceptionreport=true
+Set DIVerbose=true
+Solve
+CloseDI
+
+Export Voltages voltages.csv
+Export Overloads overloads.csv
+Export Losses losses.csv
+Export monitors all
+New Monitor.BESS_D1_potencia element=Storage.BESS_D1 terminal=1 mode=1
+New Monitor.BESS_D1_variables element=Storage.BESS_D1 terminal=1 mode=3
+New Monitor.BESS_D2_potencia element=Storage.BESS_D2 terminal=1 mode=1
+New Monitor.BESS_D2_variables element=Storage.BESS_D2 terminal=1 mode=3
+New Monitor.BESS_D3_potencia element=Storage.BESS_D3 terminal=1 mode=1
+New Monitor.BESS_D3_variables element=Storage.BESS_D3 terminal=1 mode=3
+New Monitor.BESS_D4_potencia element=Storage.BESS_D4 terminal=1 mode=1
+New Monitor.BESS_D4_variables element=Storage.BESS_D4 terminal=1 mode=3

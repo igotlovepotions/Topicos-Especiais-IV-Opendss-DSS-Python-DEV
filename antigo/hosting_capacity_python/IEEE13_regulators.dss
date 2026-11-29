@@ -1,0 +1,20 @@
+//Phase A
+New Transformer.RegPhaseA phases=1 xhl=0.01 %LoadLoss=0.001 
+~ wdg=1 bus=650.1   kV=2.4    kva=1666.7        
+~ wdg=2 bus=Reg.1   kV=2.4    kva=1666.7     
+New regcontrol.RegPhaseA  transformer=RegPhaseA
+~ winding=2  vreg=122  band=2  ptratio=20 ctprim=700  R=3   X=9 
+
+//Phase B
+New Transformer.RegPhaseB phases=1 xhl=0.01 %LoadLoss=0.001 
+~ wdg=1 bus=650.2   kV=2.4    kva=1666.7        
+~ wdg=2 bus=Reg.2   kV=2.4    kva=1666.7     
+New regcontrol.RegPhaseB  transformer=RegPhaseB
+~ winding=2  vreg=122  band=2  ptratio=20 ctprim=700  R=3   X=9 
+
+//Phase C
+New Transformer.RegPhaseC phases=1 xhl=0.01 %LoadLoss=0.001 
+~ wdg=1 bus=650.3   kV=2.4    kva=1666.7        
+~ wdg=2 bus=Reg.3   kV=2.4    kva=1666.7     
+New regcontrol.RegPhaseC  transformer=RegPhaseC
+~ winding=2  vreg=122  band=2  ptratio=20 ctprim=700  R=3   X=9  

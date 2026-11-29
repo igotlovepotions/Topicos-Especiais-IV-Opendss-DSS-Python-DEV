@@ -1,0 +1,12 @@
+clear 
+set datapath=C:\Curso_OpenDSS\hosting_capacity\
+
+compile master_IEEE13
+
+BusCoords IEEE13Node_BusXY.csv 
+
+set controlmode=static
+set mode=snapshot
+
+solve
+

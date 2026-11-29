@@ -1,0 +1,27 @@
+# industriais (os outros são residenciais), em minúsculo
+ind_loads = ['s701a', 's701b', 's701c', 's728', 's737a', 's738a']
+
+resd_profile = [0.45, 0.40, 0.37, 0.35, 0.35, 0.40, 0.55, 0.65, 0.60, 0.50, 0.45, 0.45,
+                0.50, 0.48, 0.45, 0.45, 0.50, 0.65, 0.85, 0.95, 1.00, 0.95, 0.80, 0.60]
+
+ind_profile = [0.30, 0.28, 0.27, 0.27, 0.30, 0.35, 0.50, 0.70, 0.88, 0.95, 1.00, 1.00,
+               0.90, 0.95, 1.00, 0.98, 0.92, 0.80, 0.65, 0.50, 0.42, 0.38, 0.34, 0.32]
+
+# Criar os loadshapes
+DSSCircuit.LoadShapes.New('resd_loadshape')
+DSSCircuit.LoadShapes.Npts = 24
+DSSCircuit.LoadShapes.HrInterval = 1
+DSSCircuit.LoadShapes.Pmult = resd_profile
+
+DSSCircuit.LoadShapes.New('ind_loadshape')
+DSSCircuit.LoadShapes.Npts = 24
+DSSCircuit.LoadShapes.HrInterval = 1
+DSSCircuit.LoadShapes.Pmult = ind_profile
+
+# Atribuir aos loads
+for load in Loadnames:
+    DSSCircuit.SetActiveElement('load.%s' % load)
+    if load.lower() in ind_loads:
+        DSSCircuit.ActiveElement.Properties('daily').Val = 'ind_loadshape'
+    else:
+        DSSCircuit.ActiveElement.Properties('daily').Val = 'resd_loadshape'

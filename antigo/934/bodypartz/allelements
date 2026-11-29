@@ -1,0 +1,29 @@
+# Get all element names and store in variant array of strings
+Elenames = DSSCircuit.AllElementNames
+print('List of elements')
+print ('Total:' +  str(len(Elenames)))
+print(Elenames)
+
+# Get all load names and store in variant array of strings
+Loadnames = DSSCircuit.Loads.AllNames
+print('List of Loads')
+print ('Total:' +  str(len(Loadnames)))
+print(Loadnames)
+
+# Get all bus names and store in variant array of strings
+Busnames = DSSCircuit.AllBusNames
+print('List of Buses')
+print ('Total:' +  str(len(Busnames)))
+print(Busnames)
+
+# Get all transformers names and store in variant array of strings
+Trafonames = DSSCircuit.Transformers.AllNames
+print('List of Transformers')
+print ('Total:' +  str(len(Trafonames)))
+print(Trafonames)
+
+# Get all line names and store in variant array of strings
+Linenames = DSSCircuit.Lines.AllNames
+print('List of Lines')
+print ('Total:' +  str(len(Linenames)))
+print(Linenames)

@@ -1,0 +1,44 @@
+#This function gets transformer current data:all phases current magnitude at HV(wdg1) side winding,
+# all phases Amps loading at HV side 
+
+#List of transformers (excluding the voltage regulators)
+onlytrafo = [trafo for trafo in Trafonames if not trafo.startswith('reg')]
+
+#Initialize variables
+All_Wdg_Amp = np.zeros((len(onlytrafo),24))#to store all phases winding currents at HV and LV sides in complex form (24 entries for each three phase transformer)
+Transf_Wdg1_Amps = np.zeros((len(onlytrafo),3))#to store all phases current magnitude at HV side winding )   
+Transf_Amps_loading = np.zeros((len(onlytrafo),3))#to store all phases Amps loading at HV side 
+Transf_Max_Amps_loading = np.zeros((len(onlytrafo)))#to store maximun amps loading at HV side (the maximun of the three phases)       
+#------------------------------
+for itrafo, trafo in enumerate(onlytrafo):
+          DSSCircuit.SetActiveElement('Transformer.%s' %(trafo))
+          DSSCircuit.Transformers.Name = trafo
+          DSSCircuit.Transformers.Wdg = 1
+          amp_rate = DSSCircuit.ActiveElement.NormalAmps#get Normal ampere rating (OpenDSS defines it for Winding 1)
+          All_Wdg_Amp[itrafo,:] = DSSCircuit.Transformers.WdgCurrents#get all winding currents at HV and LV sides in complex form  
+          Transf_Wdg1_Amps[itrafo,0]=(np.sqrt(All_Wdg_Amp[itrafo,0]**2+All_Wdg_Amp[itrafo,1]**2))#HV side Wdg current , phase 1
+          Transf_Wdg1_Amps[itrafo,1]=(np.sqrt(All_Wdg_Amp[itrafo,8]**2+All_Wdg_Amp[itrafo,9]**2)) #HV side Wdg current , phase 2
+          Transf_Wdg1_Amps[itrafo,2]=(np.sqrt(All_Wdg_Amp[itrafo,16]**2+All_Wdg_Amp[itrafo,17]**2))#HV side Wdg current , phase 3
+    
+          Transf_Amps_loading[itrafo,0]=Transf_Wdg1_Amps[itrafo,0]/amp_rate #HV side Wdg current loading, phase 1 
+          Transf_Amps_loading[itrafo,1]=Transf_Wdg1_Amps[itrafo,1]/amp_rate #HV side Wdg current loading, phase 2
+          Transf_Amps_loading[itrafo,2]=Transf_Wdg1_Amps[itrafo,2]/amp_rate #HV side Wdg current loading, phase 3
+
+#Create figure
+plt.figure(figsize=(4,2))
+plt.suptitle('Transformer Amps Loading',fontsize=9)
+
+X = range(0,len(onlytrafo))#0 1 2 3 ... len(onlytrafo)-1
+X = np.array(X) 
+bar_width = 0.2
+
+plt.bar(X - bar_width,Transf_Amps_loading[:,0],width=bar_width, label='Phase 1')
+plt.bar(X,Transf_Amps_loading[:,1],width=bar_width, label='Phase 2')
+plt.bar(X +  bar_width,Transf_Amps_loading[:,2],width=bar_width, label='Phase 3')
+plt.xticks(X, onlytrafo)
+plt.ylabel("pu",fontsize="small")
+plt.legend(fontsize=4)
+plt.xticks(fontsize=8)
+plt.yticks(fontsize=8)
+plt.legend()
+plt.show()

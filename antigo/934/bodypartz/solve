@@ -1,0 +1,18 @@
+DSSText.Command = 'reset'
+
+DSSText.Command = 'set normvminpu=0.93'
+DSSText.Command = 'set normvmaxpu=1.05'
+
+#Configure power flow options
+
+#DSSText.Command = 'set controlmode=static'
+DSSText.Command = 'set mode=daily'
+DSSText.Command = 'set number=24'
+DSSText.Command = 'set steps=1h'
+DSSText.Command = 'set DemandInterval=true'
+DSSText.Command = 'set overloadreport=true'
+DSSText.Command = 'set voltexceptionreport=true'
+DSSText.Command = 'set DIVerbose=true'
+DSSText.Command = 'closeDI'
+
+DSSSolution.Solve()#Solve power flow

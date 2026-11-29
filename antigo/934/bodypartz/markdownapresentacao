@@ -1,0 +1,1147 @@
+# Estudo de Hosting Capacity: Alimentador IEEE 37 Barras
+
+## 1. Objetivo do estudo
+
+Avaliar o impacto da geração fotovoltaica distribuída e dos sistemas de armazenamento de energia (BESS) na operação do alimentador IEEE 37 barras.
+
+O estudo será dividido em três partes:
+
+1. **Parte I:** avaliação da capacidade de hospedagem de geração fotovoltaica (Hosting Capacity).
+2. **Parte II:** comparação entre sistemas de armazenamento centralizados e distribuídos.
+3. **Parte III:** operação de uma microrrede em condição de ilhamento, incluindo corte de carga (*Load Shedding*) e avaliação da autonomia energética.
+
+---
+
+## 2. Configuração geral da simulação
+
+### 2.1. Configuração temporal
+
+Utilizar simulação diária, com 24 passos horários.
+
+```dss
+Set Mode=Daily
+Set Number=24
+Set StepSize=1h
+```
+
+- Duração: 24 passos de uma hora.
+- Resolução temporal: 1 hora.
+- Início da simulação: hora 0.
+- Utilizar perfis diários de carga, irradiância e temperatura.
+- Não utilizar o modo `Snapshot` como metodologia principal.
+
+### 2.2. Critérios de operação
+
+**Limites de tensão**
+
+- Limite inferior: 0,93 pu.
+- Limite superior: 1,05 pu.
+
+Esses limites serão utilizados como referência para avaliação das barras de média tensão do alimentador.
+
+**Sobrecarga**
+
+- Linhas: corrente superior à capacidade nominal `normamps`.
+- Transformadores: potência aparente superior à capacidade nominal.
+
+As avaliações deverão considerar as fases e os terminais dos equipamentos.
+
+**Fluxo reverso**
+
+Identificar a ocorrência de fluxo reverso no início do alimentador, verificando a potência ativa na conexão com a subestação.
+
+A convenção de sinais deverá ser conferida para garantir que a potência negativa represente efetivamente a exportação de energia para a rede externa.
+
+---
+
+## 3. Métricas de avaliação
+
+As seguintes métricas serão coletadas em cada cenário.
+
+### 3.1. Tensão
+
+- Sobretensão e subtensão por barra.
+- Identificação da fase responsável pela violação.
+- Valores mínimo e máximo em pu.
+- Horário de ocorrência das violações.
+
+### 3.2. Carregamento dos equipamentos
+
+- Correntes nas linhas e comparação com `normamps`.
+- Potência aparente nos transformadores e comparação com seus valores nominais.
+- Identificação dos equipamentos sobrecarregados.
+
+### 3.3. Fluxo de potência
+
+- Potência ativa e reativa na subestação.
+- Identificação de fluxo reverso.
+- Potência ativa e reativa dos sistemas fotovoltaicos e dos BESS.
+
+### 3.4. Perdas elétricas
+
+Separar as perdas por categoria:
+
+| Categoria | Unidade |
+|---|---|
+| Linhas | kW e kWh |
+| Transformadores | kW e kWh |
+| Sistemas de armazenamento | kW e kWh |
+| Outros elementos | kW e kWh |
+| Total do sistema | kW e kWh |
+
+As perdas dos sistemas de armazenamento deverão ser apresentadas separadamente das perdas dos elementos da rede.
+
+Para cada categoria, apresentar:
+- Perdas instantâneas em kW.
+- Energia perdida durante o período em kWh.
+- Percentual de perdas.
+
+Para manter a comparação consistente, utilizar a energia consumida pelas cargas como referência para o percentual de perdas do alimentador:
+
+\[
+\text{Perdas (\%)} =
+\frac{E_{\text{perdas da rede}}}{E_{\text{cargas}}}
+\times 100
+\]
+
+As perdas de conversão e operação do BESS serão apresentadas separadamente, evitando contabilização duplicada.
+
+### 3.5. Armazenamento
+
+Nas simulações com BESS, registrar também:
+
+- Estado de carga (SOC).
+- Potência de carga e descarga.
+- Energia armazenada.
+- Energia carregada e descarregada.
+- Perdas de conversão.
+- Horários de carregamento e descarregamento.
+
+---
+
+## 4. Avaliação das tensões
+
+Como o alimentador é desbalanceado, a avaliação deverá considerar todas as fases existentes em cada barra.
+
+### 4.1. Procedimento
+
+1. Executar a simulação durante 24 horas.
+2. Para cada horário, obter as tensões de todos os nós/fases de cada barra.
+3. Agrupar os valores por barra.
+4. Identificar a menor e a maior tensão entre as fases existentes.
+5. Registrar o nome da barra, a fase, o horário e o valor em pu.
+6. Repetir o procedimento para as 24 horas.
+
+Para cada barra:
+
+\[
+V_{\min}(t)=\min_{f\in F_b}V_{b,f}(t)
+\]
+
+\[
+V_{\max}(t)=\max_{f\in F_b}V_{b,f}(t)
+\]
+
+Onde \(F_b\) representa o conjunto de fases existentes na barra.
+
+### 4.2. Resultados gráficos
+
+Gerar gráficos contendo:
+
+- Evolução das tensões mínimas nas 24 horas.
+- Evolução das tensões máximas nas 24 horas.
+- Identificação das barras que ultrapassaram os limites estabelecidos.
+- Comparação com os limites de 0,93 e 1,05 pu.
+
+Não presumir que todas as barras possuem três fases.
+
+---
+
+# PARTE I: CAPACIDADE DE HOSPEDAGEM FOTOVOLTAICA
+
+## 5. Dimensionamento dos sistemas fotovoltaicos
+
+### 5.1. Potência instalada
+
+- Soma das cargas de pico informada: 2.457 kW.
+- Número de sistemas fotovoltaicos: 8.
+- Potência de pico de cada sistema: 307,125 kW.
+- Potência fotovoltaica total: 2.457 kW.
+- Potência nominal dos inversores: 308 kVA por unidade.
+
+Cálculo:
+
+\[
+P_{\text{PV,total}}=8\times307,125=2457\text{ kW}
+\]
+
+Potência aparente total dos inversores:
+
+\[
+S_{\text{inv,total}}=8\times308=2464\text{ kVA}
+\]
+
+A potência dos módulos (`Pmpp`) e a potência aparente dos inversores (`kVA`) são parâmetros diferentes.
+
+### 5.2. Localização dos sistemas fotovoltaicos
+
+Distribuir os oito sistemas nas seguintes barras:
+
+```python
+BARRAS_PV = [
+    '728',
+    '733',
+    '737',
+    '740',
+    '718',
+    '720',
+    '722',
+    '742'
+]
+```
+
+### 5.3. Critério de dimensionamento
+
+A instalação inicial corresponde a uma potência fotovoltaica equivalente à soma das cargas de pico informadas.
+
+Na simulação 5, aumentar progressivamente a potência `Pmpp` dos sistemas fotovoltaicos até atingir a primeira restrição operacional.
+
+Considerar como restrições:
+
+- Sobretensão.
+- Subtensão.
+- Sobrecarga das linhas.
+- Sobrecarga dos transformadores.
+- Falha de convergência do fluxo de potência.
+
+O aumento deverá ser realizado de maneira proporcional entre os oito sistemas, mantendo a distribuição espacial inicialmente definida.
+
+**Definição pendente:** estabelecer se a potência nominal dos inversores (`kVA`) também será aumentada durante os testes ou se permanecerá fixa. Essa escolha altera o resultado da capacidade de hospedagem.
+
+---
+
+## 6. Cenários da Parte I
+
+| Simulação | Geração fotovoltaica | Multiplicador de carga | Objetivo |
+|---|---|---|---|
+| 1 | Desligada | 1,0 | Referência do alimentador |
+| 2 | Desligada | 0,2 | Comportamento com baixa demanda |
+| 3 | Ligada | 1,0 | Impacto da geração fotovoltaica |
+| 4 | Ligada | 0,2 | Excesso de geração em relação à demanda |
+| 5 | Ligada, `Pmpp` variável | 1,0 | Determinação da capacidade de hospedagem |
+
+O multiplicador de carga será aplicado globalmente às cargas do sistema.
+
+Na simulação 5, utilizar como referência inicial os 2.457 kW instalados e aumentar progressivamente a potência fotovoltaica.
+
+---
+
+# PARTE II: SISTEMAS DE ARMAZENAMENTO DE ENERGIA
+
+## 7. Estratégias de armazenamento
+
+Serão comparadas duas configurações de armazenamento.
+
+### 7.1. BESS centralizado
+
+- Uma unidade de armazenamento de grande porte.
+- Instalação na barra 709.
+- Potência suficiente para representar a potência total do arranjo distribuído.
+- Uma única unidade responsável pelo armazenamento e fornecimento de energia.
+
+### 7.2. BESS distribuído
+
+- Oito unidades menores.
+- Uma unidade associada a cada sistema fotovoltaico.
+- Instalação nas barras dos sistemas fotovoltaicos.
+- Compartilhamento da capacidade energética total entre as unidades.
+
+### 7.3. Critérios de comparação
+
+As duas configurações deverão possuir:
+
+- Mesma potência total instalada.
+- Mesma capacidade energética total.
+- Mesmo estado de carga inicial.
+- Mesma reserva mínima.
+- Mesmas premissas de eficiência.
+- Mesmas condições de operação.
+
+O objetivo é comparar a influência da localização dos sistemas de armazenamento, e não diferenças de dimensionamento.
+
+---
+
+## 8. Dimensionamento do BESS
+
+### 8.1. Potência nominal
+
+Para manter a equivalência com a potência fotovoltaica instalada:
+
+\[
+P_{\text{BESS,total}}=2457\text{ kW}
+\]
+
+**Armazenamento distribuído:**
+
+\[
+P_{\text{BESS,unidade}}=
+\frac{2457}{8}
+=307,125\text{ kW}
+\]
+
+**Armazenamento centralizado:**
+
+\[
+P_{\text{BESS,central}}=2457\text{ kW}
+\]
+
+A potência `kWrated` deverá representar a potência de saída de cada unidade.
+
+### 8.2. Capacidade energética
+
+Como referência inicial de teste, considerar:
+
+\[
+E_{\text{BESS,total}}=10000\text{ kWh}
+\]
+
+Para o armazenamento centralizado:
+
+\[
+kWhrated=10000
+\]
+
+Para o armazenamento distribuído:
+
+\[
+kWhrated_{\text{unidade}}=
+\frac{10000}{8}
+=1250\text{ kWh}
+\]
+
+Dessa forma, as duas configurações possuem a mesma capacidade energética total.
+
+### 8.3. Parâmetros de referência
+
+| Parâmetro | BESS centralizado | BESS distribuído |
+|---|---:|---:|
+| Número de unidades | 1 | 8 |
+| Potência por unidade | 2.457 kW | 307,125 kW |
+| Potência total | 2.457 kW | 2.457 kW |
+| Energia por unidade | 10.000 kWh | 1.250 kWh |
+| Energia total | 10.000 kWh | 10.000 kWh |
+| Reserva mínima | 20% | 20% |
+| SOC inicial | A definir por cenário | A definir por cenário |
+
+### 8.4. Configuração dos armazenamentos
+
+Parâmetros principais do OpenDSS:
+
+- `kWrated`: potência nominal de saída.
+- `kWhrated`: capacidade energética nominal.
+- `%reserve`: reserva mínima de energia.
+- `%stored`: estado de carga atual.
+- `%EffCharge`: eficiência de carregamento.
+- `%EffDischarge`: eficiência de descarregamento.
+- `EffCurve`: curva de eficiência do inversor.
+
+Configuração de referência:
+
+```dss
+kWrated=307.125
+kWhrated=1250
+%reserve=20
+```
+
+Para a unidade centralizada:
+
+```dss
+kWrated=2457
+kWhrated=10000
+%reserve=20
+```
+
+O SOC inicial deverá ser definido separadamente para cada cenário.
+
+**Atenção:** não utilizar `%stored=20` como condição inicial para um teste de descarga com `%reserve=20`. Nesse caso, o armazenamento já estará no limite mínimo de energia e não poderá descarregar normalmente.
+
+Para os testes de ilhamento, a condição inicial será de 100% de SOC.
+
+### 8.5. Autonomia energética de referência
+
+Com 10.000 kWh de energia nominal e reserva de 20%, a energia disponível para descarga será:
+
+\[
+E_{\text{disponível}}=10000(1-0,20)
+\]
+
+\[
+E_{\text{disponível}}=8000\text{ kWh}
+\]
+
+Considerando descarga contínua à potência nominal total de 2.457 kW:
+
+\[
+t=\frac{8000}{2457}\approx3,26\text{ horas}
+\]
+
+Esse valor é uma estimativa ideal, sem considerar perdas de conversão, variações de potência e eventuais restrições operacionais.
+
+### 8.6. Localização dos armazenamentos
+
+**Centralizado:**
+
+```python
+BARRA_BESS_CENTRAL = '709'
+```
+
+**Distribuído:**
+
+```python
+BARRAS_BESS = [
+    '728',
+    '733',
+    '737',
+    '740',
+    '718',
+    '720',
+    '722',
+    '742'
+]
+```
+
+### 8.7. Comparação dos resultados
+
+Comparar os dois modelos considerando:
+
+- Perfil de tensão.
+- Perdas nas linhas e transformadores.
+- Perdas dos sistemas de armazenamento.
+- Fluxo reverso.
+- Sobrecarga dos equipamentos.
+- Energia armazenada ao longo das 24 horas.
+- Potência de carregamento e descarregamento.
+
+---
+
+## 9. Cenários da Parte II
+
+| Simulação | Configuração |
+|---|---|
+| 6 | PV ligado, carga nominal, `Pmpp` definido na Parte I e BESS centralizado |
+| 7 | PV ligado, carga nominal, `Pmpp` definido na Parte I e BESS distribuído |
+
+O dimensionamento fotovoltaico deverá ser mantido igual entre as simulações.
+
+A capacidade energética e a potência total dos BESS também deverão permanecer equivalentes.
+
+---
+
+# PARTE III: MICRORREDE E ILHAMENTO
+
+## 10. Definição da microrrede
+
+A terceira parte do estudo avaliará a operação de uma região do alimentador IEEE 37 barras após sua desconexão da rede principal.
+
+Será necessário:
+
+1. Definir o trecho do alimentador que constituirá a microrrede.
+2. Identificar o ponto de abertura.
+3. Identificar as barras que permanecerão eletricamente conectadas.
+4. Verificar quais sistemas fotovoltaicos e armazenamentos estarão dentro da região ilhada.
+5. Configurar o BESS para estabelecer a referência elétrica da microrrede.
+
+### 10.1. Barras pertencentes à região ilhada
+
+Lista preliminar:
+
+```python
+ILHA = {
+    '708',
+    '732',
+    '733',
+    '734',
+    '737',
+    '738',
+    '710',
+    '735',
+    '736',
+    '711',
+    '740',
+    '741'
+}
+```
+
+Essa lista deverá ser conferida com a topologia efetiva do circuito após a abertura do alimentador.
+
+### 10.2. Sistemas fotovoltaicos presentes na região ilhada
+
+Considerando a interseção entre as barras dos sistemas fotovoltaicos e as barras da microrrede:
+
+```python
+PV_ILHA = [
+    '733',
+    '737',
+    '740'
+]
+```
+
+Portanto, inicialmente existem três sistemas fotovoltaicos identificados dentro da região ilhada.
+
+### 10.3. Localização dos armazenamentos na microrrede
+
+**Armazenamento distribuído:**
+
+```python
+BESS_DISTRIBUIDO_ILHA = [
+    '733',
+    '737',
+    '740'
+]
+```
+
+**Armazenamento centralizado:**
+
+```python
+BARRA_BESS_CENTRAL_ILHA = '709'
+```
+
+A localização centralizada na barra 709 precisa ser confirmada: essa barra não aparece na lista preliminar de barras da região ilhada. É necessário verificar se ela permanece conectada ao trecho ilhado após a abertura de `Line.L27`.
+
+Não considerar um armazenamento instalado fora da região eletricamente isolada como fonte de energia da microrrede.
+
+---
+
+## 11. Abertura do alimentador
+
+Comando inicialmente previsto:
+
+```dss
+Open Line.L27 1
+```
+
+Esse comando abre os condutores do terminal 1 da linha indicada.
+
+Antes de executar, verificar:
+
+- Quais barras estão conectadas aos terminais 1 e 2 de `Line.L27`.
+- Qual terminal está conectado à rede externa.
+- Qual terminal está conectado à região que será ilhada.
+- Se a abertura efetivamente separa a microrrede da subestação.
+
+**Observação sobre a reconfiguração:** a instrução anteriormente anotada para criar novamente `Line.L27` entre as barras 730 e 709 não deve ser executada junto com a abertura da linha existente.
+
+```dss
+! Trecho original anotado, ainda não validado:
+! New Line.L27 Phases=3 Bus1=730.1.2.3 Bus2=709.1.2.3
+```
+
+Não reutilizar o nome de uma linha já existente. Caso seja necessária uma nova conexão, ela deverá receber um nome distinto e possuir os parâmetros elétricos correspondentes, como impedâncias ou referência a um `LineCode`.
+
+---
+
+## 12. Operação grid-forming
+
+Durante o ilhamento, o BESS deverá operar como inversor formador de rede (*Grid-Forming*).
+
+A princípio, o armazenamento será responsável por estabelecer a referência de tensão e frequência da microrrede.
+
+O sistema fotovoltaico poderá permanecer em modo seguidor de rede (*Grid-Following*), acompanhando a referência estabelecida pelo BESS.
+
+### 12.1. Configuração preliminar no OpenDSS
+
+Exemplo para uma unidade de armazenamento:
+
+```dss
+New InvControl.StoCtrl DERList=[Storage.mystorage] Mode=GFM
+
+Edit Storage.mystorage State=Discharging ControlMode=GFM
+```
+
+Para o armazenamento distribuído, a configuração deverá contemplar as unidades que estiverem efetivamente dentro da microrrede.
+
+O nome `mystorage` é apenas ilustrativo e deverá ser substituído pelo nome real do elemento.
+
+**Pontos de atenção:**
+
+- Confirmar a compatibilidade da versão instalada do OpenDSS com o modo GFM.
+- Configurar os parâmetros do controle grid-forming.
+- Garantir que exista uma referência elétrica para a microrrede.
+- Verificar a interação entre o BESS e os inversores fotovoltaicos.
+- Não aplicar controles conflitantes ao mesmo inversor.
+
+O modo GFM deverá ser validado no mecanismo instalado. A operação diária quase estática não demonstra, por si só, estabilidade dinâmica de frequência ou comportamento transitório da microrrede.
+
+### 12.2. Estratégia de operação do BESS
+
+A operação deverá considerar dois estados principais:
+
+**Carregamento:**
+- Geração fotovoltaica superior à demanda.
+- Energia excedente destinada ao armazenamento, respeitando a potência máxima de carga e a capacidade disponível.
+
+**Descarregamento:**
+- Geração fotovoltaica insuficiente para atender à demanda.
+- BESS fornece a potência complementar, respeitando os limites de potência e de SOC.
+
+Não manter o armazenamento permanentemente em `State=Discharging` caso o objetivo seja permitir recarga durante o período de geração solar.
+
+O estado de operação deverá ser comandado por uma estratégia de despacho ou rotina de controle compatível com o cenário estudado.
+
+---
+
+## 13. Cenário inicial de ilhamento
+
+Configuração inicialmente prevista:
+
+- Simulação de 24 horas.
+- Início na hora 0.
+- Alimentador desconectado da rede externa.
+- Sistemas fotovoltaicos presentes na região ilhada.
+- BESS inicialmente carregado.
+- Estado de carga inicial: 100%.
+
+```dss
+%stored=100
+%reserve=20
+```
+
+A curva de irradiância deverá continuar sendo aplicada normalmente aos sistemas fotovoltaicos durante as 24 horas.
+
+### 13.1. Cenários adicionais
+
+As condições adicionais serão definidas com a professora.
+
+Pontos a avaliar:
+
+- Operação diurna e noturna.
+- Diferentes níveis de carregamento das cargas.
+- BESS centralizado e distribuído.
+- Com e sem geração fotovoltaica.
+- Com e sem corte de carga.
+
+A comparação entre armazenamento centralizado e distribuído deverá manter a mesma potência e energia totais instaladas.
+
+### 13.2. Métrica de sobrevivência
+
+Avaliar o tempo de sobrevivência da microrrede em horas.
+
+O tempo de sobrevivência será determinado pelo primeiro evento que inviabilizar a continuidade da operação:
+
+- SOC atingir a reserva mínima.
+- Tensões ultrapassarem os limites operacionais.
+- O sistema não conseguir atender à demanda.
+- O fluxo de potência deixar de convergir.
+
+Registrar o horário da ocorrência e a condição operacional responsável pela interrupção.
+
+---
+
+#  PARTE IV: CORTE DE CARGA (LOAD SHEDDING)
+
+## 14. Classificação das cargas
+
+As cargas serão divididas em industriais e residenciais para estabelecer a prioridade de atendimento durante o ilhamento.
+
+### 14.1. Cargas industriais
+
+```python
+CARGAS_INDUSTRIAIS = [
+    's701a',
+    's701b',
+    's701c',
+    's728',
+    's737a',
+    's738a'
+]
+```
+
+### 14.2. Cargas residenciais
+
+```python
+CARGAS_RESIDENCIAIS = [
+    's712c',
+    's713c',
+    's714a',
+    's714b',
+    's718a',
+    's720c',
+    's722b',
+    's722c',
+    's724b',
+    's725b',
+    's727c',
+    's729a',
+    's730c',
+    's731b',
+    's732c',
+    's733a',
+    's734c',
+    's735c',
+    's736b',
+    's740c',
+    's741c',
+    's742a',
+    's742b',
+    's744a'
+]
+```
+
+### 14.3. Prioridade de atendimento
+
+Critério inicialmente proposto:
+
+- Cargas industriais: prioridade de atendimento.
+- Cargas residenciais: candidatas ao corte.
+- Cargas de maior criticidade: deverão ser identificadas separadamente, caso existam.
+
+O corte deverá começar pelas cargas de menor prioridade, respeitando a classificação definida.
+
+---
+
+## 15. Cargas da região ilhada
+
+Lista preliminar de cargas e respectivas potências informadas:
+
+```python
+CARGAS_ILHA = [
+    ('s736b', 42),
+    ('s741c', 42),
+    ('s732c', 42),
+    ('s734c', 42),
+    ('s735c', 85),
+    ('s733a', 85),
+    ('s740c', 85),
+    ('s738a', 126),
+    ('s737a', 140)
+]
+```
+
+Potência total informada:
+
+\[
+P_{\text{cargas,ilha}}=689\text{ kW}
+\]
+
+**Distribuição preliminar:**
+
+| Classificação | Cargas | Potência |
+|---|---|---:|
+| Residenciais | 7 | 423 kW |
+| Industriais | 2 | 266 kW |
+| Total | 9 | 689 kW |
+
+**Conflito a resolver:** as cargas `s737a` e `s738a` estão classificadas como industriais, mas também aparecem na lista `CARGAS_ILHA`.
+
+Caso o critério seja manter as cargas industriais e cortar apenas as residenciais, essas duas cargas não deverão entrar na lista inicial de corte.
+
+As potências informadas deverão ser confirmadas como valores nominais das cargas ou valores correspondentes a uma condição específica de operação.
+
+---
+
+## 16. Estratégia de corte de carga
+
+O corte deverá ocorrer de maneira progressiva.
+
+Procedimento:
+
+1. Iniciar a microrrede com todas as cargas conectadas.
+2. Registrar SOC, tensões, potência do BESS e demanda.
+3. Identificar a primeira condição de violação ou insuficiência energética.
+4. Desconectar a carga de menor prioridade.
+5. Resolver novamente o fluxo de potência.
+6. Registrar o novo tempo de sobrevivência.
+7. Repetir o procedimento até atingir o limite de corte estabelecido.
+
+### 16.1. Comparação dos resultados
+
+Comparar:
+
+- Operação sem corte de carga.
+- Operação com corte progressivo.
+- Tempo de sobrevivência em cada etapa.
+- Potência total desconectada.
+- Quantidade de cargas atendidas.
+- Perfil de tensão.
+- SOC do BESS.
+
+A ordem exata de corte ainda deverá ser definida. Os valores numéricos de `CARGAS_ILHA` representam potência em kW, não níveis de prioridade.
+
+---
+
+# PARTE V: CURVAS DE OPERAÇÃO
+
+## 17. Curvas de carga
+
+As cargas residenciais e industriais utilizarão perfis diários distintos.
+
+### 17.1. Perfil residencial
+
+```dss
+New LoadShape.LS_Resid npts=24 interval=1 mult=[
+0.45 0.40 0.37 0.35 0.35 0.40
+0.55 0.65 0.60 0.50 0.45 0.45
+0.50 0.48 0.45 0.45 0.50 0.65
+0.85 0.95 1.00 0.95 0.80 0.60
+]
+```
+
+### 17.2. Perfil industrial
+
+```dss
+New LoadShape.LS_Ind npts=24 interval=1 mult=[
+0.30 0.28 0.27 0.27 0.30 0.35
+0.50 0.70 0.88 0.95 1.00 1.00
+0.90 0.95 1.00 0.98 0.92 0.80
+0.65 0.50 0.42 0.38 0.34 0.32
+]
+```
+
+Os perfis deverão ser associados às respectivas cargas por meio da propriedade `Daily`.
+
+---
+
+## 18. Curvas de geração fotovoltaica
+
+### 18.1. Irradiância solar
+
+```dss
+New LoadShape.Irrad npts=24 interval=1 mult=[
+0 0 0 0 0 0
+.1 .2 .3 .5 .8 .9
+1.0 1.0 .99 .9 .7 .4
+.1 0 0 0 0 0
+]
+```
+
+A curva representa a variação horária da irradiância em relação ao valor nominal definido no PVSystem.
+
+### 18.2. Temperatura dos módulos
+
+```dss
+New Tshape.Temp npts=24 interval=1 temp=[
+25 25 25 25 25 25
+25 25 35 40 45 50
+60 60 55 40 35 30
+25 25 25 25 25 25
+]
+```
+
+A temperatura utilizada deverá representar a temperatura dos módulos fotovoltaicos, conforme o modelo adotado.
+
+### 18.3. Eficiência dos inversores fotovoltaicos
+
+```dss
+New XYcurve.Effic npts=4 xarray=[.1 .2 .4 1] yarray=[0.86 .9 .93 .97]
+```
+
+### 18.4. Correção de potência pela temperatura
+
+```dss
+New XYcurve.PvsT npts=4 xarray=[0 25 75 100] yarray=[1.2 1 .8 .6]
+```
+
+O valor da curva na temperatura de referência de 25 °C é igual a 1,0, mantendo a potência nominal `Pmpp` como referência.
+
+### 18.5. Associação das curvas aos PVSystems
+
+As curvas deverão ser associadas aos respectivos sistemas:
+
+- `Daily=Irrad`
+- `TDaily=Temp`
+- `EffCurve=Effic`
+- `P-TCurve=PvsT`
+
+Apenas definir as curvas não garante sua utilização pelos PVSystems.
+
+---
+
+## 19. Curvas de armazenamento
+
+### 19.1. Perfil de despacho
+
+Arquivo de referência:
+
+```text
+curva_bess.txt
+```
+
+Definição da curva:
+
+```python
+DSSText.Command = 'New LoadShape.dispatch_shape interval=1 npts=24 mult=(file=curva_bess.txt)'
+```
+
+A curva deverá possuir 24 pontos, correspondentes aos 24 horários da simulação.
+
+Para utilizá-la, será necessário associá-la ao armazenamento e definir o modo de despacho compatível. A simples criação do `LoadShape` não ativa automaticamente seu uso.
+
+### 19.2. Curva de eficiência do armazenamento
+
+```python
+DSSText.Command = 'New XYCurve.Eff npts=4 xarray=[.1 .2 .4 1.0] yarray=[.86 .9 .93 1.0]'
+```
+
+A curva deverá ser associada ao parâmetro `EffCurve` dos elementos `Storage`.
+
+Também deverão ser definidos os parâmetros de eficiência de carga e descarga da bateria.
+
+É necessário distinguir as perdas de conversão do inversor das perdas internas de carregamento e descarregamento da bateria, evitando contabilizar a mesma perda duas vezes.
+
+---
+
+# PARTE VI: ROTINAS DAS SIMULAÇÕES
+
+## 20. Estrutura geral de execução
+
+As simulações deverão seguir uma sequência padronizada:
+
+1. Preparação do circuito.
+2. Configuração das cargas.
+3. Inclusão dos sistemas fotovoltaicos, quando aplicável.
+4. Inclusão dos armazenamentos, quando aplicável.
+5. Configuração do cenário.
+6. Execução do fluxo de potência.
+7. Coleta das métricas.
+8. Armazenamento dos resultados.
+
+As rotinas `reset`, `Allelements`, `prepararcargas`, `pvpsys`, `storagecentrall`, `storagedist` e os comandos de análise são rotinas específicas do projeto. Seus comportamentos deverão ser mantidos consistentes entre os cenários.
+
+Garantir que a preparação de cada simulação não mantenha PVSystems, BESS, curvas ou alterações de topologia residuais de execuções anteriores.
+
+---
+
+## 21. Parte I: Simulações fotovoltaicas
+
+### Simulação 1: Rede original
+
+**Sem geração fotovoltaica, carga nominal.**
+
+```text
+reset
+Allelements
+prepararcargas
+solve
+power n losses
+loadpower
+voltageexceptions
+tranformeramps
+line amps
+substation
+```
+
+### Simulação 2: Baixa demanda
+
+**Sem geração fotovoltaica, carga de 20%.**
+
+```text
+reset
+Allelements
+prepararcargas
+solve
+power n losses
+loadpower
+voltageexceptions
+tranformeramps
+line amps
+substation
+```
+
+### Simulação 3: Geração fotovoltaica e carga nominal
+
+```text
+reset
+Allelements
+prepararcargas
+pvpsys
+solve
+power n losses
+loadpower
+voltageexceptions
+tranformeramps
+line amps
+substation
+```
+
+### Simulação 4: Geração fotovoltaica e baixa demanda
+
+```text
+reset
+Allelements
+prepararcargas
+pvpsys
+solve
+power n losses
+loadpower
+voltageexceptions
+tranformeramps
+line amps
+substation
+```
+
+### Simulação 5: Determinação da capacidade de hospedagem
+
+**Geração fotovoltaica com aumento progressivo de `Pmpp`.**
+
+```text
+reset
+Allelements
+prepararcargas
+pvpsys
+solve
+power n losses
+loadpower
+voltageexceptions
+tranformeramps
+line amps
+substation
+```
+
+A rotina deverá variar o `Pmpp` dos sistemas fotovoltaicos e repetir a simulação até identificar a primeira restrição operacional.
+
+---
+
+## 22. Parte II: Simulações com armazenamento
+
+### Simulação 6: BESS centralizado
+
+**Geração fotovoltaica, carga nominal e armazenamento centralizado.**
+
+```text
+reset
+Allelements
+prepararcargas
+pvpsys
+storagecentrall
+solve
+power n losses
+loadpower
+voltageexceptions
+tranformeramps
+line amps
+substation
+```
+
+### Simulação 7: BESS distribuído
+
+**Geração fotovoltaica, carga nominal e armazenamento distribuído.**
+
+```text
+reset
+Allelements
+prepararcargas
+pvpsys
+storagedist
+solve
+power n losses
+loadpower
+voltageexceptions
+tranformeramps
+line amps
+substation
+```
+
+As duas simulações deverão utilizar as mesmas condições de geração fotovoltaica, potência total de armazenamento e energia total armazenada.
+
+---
+
+## 23. Parte III: Microrrede e ilhamento
+
+### Simulação 8: Operação ilhada
+
+**Microrrede com geração fotovoltaica, BESS e corte progressivo de cargas.**
+
+A estrutura geral será:
+
+```text
+reset
+Allelements
+prepararcargas
+pvpsys
+
+# Definir a topologia da região ilhada
+# Configurar o ponto de abertura
+
+# Configurar o BESS centralizado ou distribuído
+# Configurar o modo GFM
+# Configurar o SOC inicial
+
+# Configurar o despacho do armazenamento
+# Configurar as prioridades de corte
+
+solve
+
+power n losses
+loadpower
+voltageexceptions
+tranformeramps
+line amps
+substation
+
+# Registrar SOC, potência do BESS e tempo de sobrevivência
+```
+
+O procedimento será repetido para as configurações de armazenamento que forem definidas para a comparação.
+
+---
+
+# PARTE VII: PENDÊNCIAS E VALIDAÇÕES
+
+## 24. Pontos que precisam ser confirmados
+
+### Dimensionamento e geração fotovoltaica
+
+- [ ] Confirmar se a soma de 2.457 kW corresponde efetivamente à potência de pico das cargas do modelo.
+- [ ] Manter `Pmpp=307.125 kW` por sistema, caso o total pretendido seja 2.457 kW.
+- [ ] Confirmar a potência nominal dos inversores de 308 kVA.
+- [ ] Definir se o `kVA` dos inversores será mantido fixo ou aumentado durante a busca da capacidade de hospedagem.
+
+### Armazenamento
+
+- [ ] Confirmar se 10.000 kWh representam a capacidade total do conjunto ou a capacidade individual de cada unidade.
+- [ ] Manter a equivalência energética entre BESS centralizado e distribuído.
+- [ ] Definir o SOC inicial das simulações conectadas à rede.
+- [ ] Manter a reserva mínima de 20%, caso esse seja o critério operacional.
+- [ ] Definir as eficiências de carga e descarga.
+- [ ] Verificar se a curva `EffCurve` e as eficiências internas estão representando perdas distintas.
+- [ ] Definir a estratégia de despacho e os horários de carga e descarga.
+
+### Microrrede
+
+- [ ] Confirmar se a barra 709 faz parte da região ilhada.
+- [ ] Conferir os terminais originais da linha `L27`.
+- [ ] Confirmar se a abertura da linha isola efetivamente a região desejada.
+- [ ] Validar a localização dos PVSystems dentro da microrrede.
+- [ ] Definir se a Parte III comparará BESS centralizado e distribuído.
+- [ ] Validar a configuração GFM na versão instalada do OpenDSS.
+- [ ] Definir se o BESS poderá recarregar durante o período de geração fotovoltaica.
+
+### Corte de carga
+
+- [ ] Resolver a classificação das cargas `s737a` e `s738a`.
+- [ ] Confirmar as potências informadas em `CARGAS_ILHA`.
+- [ ] Estabelecer a ordem de prioridade para o corte.
+- [ ] Identificar cargas críticas que não deverão ser desconectadas.
+- [ ] Definir as etapas de corte e os critérios de avaliação da autonomia.
+
+### Resultados e métricas
+
+- [ ] Confirmar a associação de todas as curvas diárias.
+- [ ] Registrar as tensões das fases existentes em cada barra.
+- [ ] Registrar os carregamentos das linhas e transformadores.
+- [ ] Separar corretamente as perdas da rede e do armazenamento.
+- [ ] Definir os critérios de sobrevivência da microrrede.
+- [ ] Garantir que todos os cenários sejam executados a partir de condições iniciais equivalentes.
+
+---
+
+## 25. Referências técnicas
+
+- [ANEEL: Procedimentos de Distribuição (PRODIST)](https://www.gov.br/aneel/pt-br/centrais-de-conteudos/procedimentos-regulatorios/prodist)
+- [OpenDSS: Modos de simulação](https://opendss.epri.com/Mode2.html)
+- [OpenDSS: Sistema de armazenamento](https://opendss.epri.com/Storage.html)
+- [OpenDSS: Propriedades do Storage](https://opendss.epri.com/Properties5.html)
+- [OpenDSS: Propriedades e curvas dos sistemas fotovoltaicos](https://opendss.epri.com/PVarrayproperties.html)
+- [OpenDSS: Exemplo de configuração de PVSystem](https://opendss.epri.com/Examples6.html)
+- [OpenDSS: Modo de operação Follow do armazenamento](https://opendss.epri.com/FollowMode.html)
+- [OpenDSS: Controle de inversores](https://dss-extensions.org/dss-format/InvControl.html)

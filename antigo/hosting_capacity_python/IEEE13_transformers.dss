@@ -1,0 +1,7 @@
+New Transformer.Substation phases=3 windings=2   xhl=0.0001
+~ wdg=1 bus=SourceBus   conn=delta  kV=115  kVA=5000   %r=0.0000005
+~ wdg=2 bus=650   conn=wye    kV=4.16  kVA=5000   %r=0.0000005
+
+New Transformer.XFM1  phases=3   windings=2  xhl=2
+~ wdg=1 bus=633       conn=wye kV=4.16    kva=500    %r=.55    
+~ wdg=2 bus=634       conn=wye kV=0.480    kva=500    %r=.55  

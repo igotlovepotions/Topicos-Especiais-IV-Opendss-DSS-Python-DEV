@@ -1,0 +1,33 @@
+Load_kW = np.zeros((len(Loadnames), 24))
+Load_kvar = np.zeros((len(Loadnames), 24))
+
+for h in range(24):
+    DSSSolution.Solve()   # ou o Solve que você usa no loop
+    for i, load in enumerate(Loadnames):
+        DSSCircuit.SetActiveElement('load.%s' % load)
+        p = DSSCircuit.ActiveElement.Powers   # [P1, Q1, P2, Q2, ...]
+        Load_kW[i, h] = sum(p[0::2])
+        Load_kvar[i, h] = sum(p[1::2])
+
+#each dataframe has a column associated with each load and 24 lines
+dfLoad_kW = pd.DataFrame(np.vstack(Load_kW[:,:].T),columns=Loadnames)
+dfLoad_kvar = pd.DataFrame(np.vstack(Load_kvar[:,:].T),columns=Loadnames)
+
+
+
+ax = dfLoad_kW.plot(figsize=(6,3))
+plt.title('Load active power',fontsize=9)
+plt.legend(fontsize=6,loc="upper left") 
+plt.yticks(fontsize=8)
+plt.xlabel("hour",fontsize=8)
+plt.ylabel("kW",fontsize=8)
+plt.xticks([0,3,6,9,12,15,18,21,24],fontsize=8)
+
+ax = dfLoad_kvar.plot(figsize=(6,3))
+plt.title('Load reactive power',fontsize=9)
+plt.legend(fontsize=6,loc="upper left") 
+plt.yticks(fontsize=8)
+plt.xlabel("hour",fontsize=8)
+plt.ylabel("kvar",fontsize=8)
+plt.xticks([0,3,6,9,12,15,18,21,24],fontsize=8)
+plt.show()

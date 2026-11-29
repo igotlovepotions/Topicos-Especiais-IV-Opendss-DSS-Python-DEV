@@ -1,0 +1,51 @@
+#Voltage
+# DSSCircuit.AllNodeVmagPUByPhase: gets per unit line-ground voltage magnitudes for each Bus 
+#(same order as returned by DSSCircuit.AllNodeNamesByPhase)
+nodesA_filtered = []
+busVpuA_BC_filtered = []
+nodesB_filtered = []
+busVpuB_BC_filtered = []
+nodesC_filtered = []
+busVpuC_BC_filtered = []
+
+busVpuA_BC=(DSSCircuit.AllNodeVmagPUByPhase(1))#phase 1
+nodesA=(DSSCircuit.AllNodeNamesByPhase(1))#phase 1
+for node, voltage in zip(nodesA, busVpuA_BC):#remove voltage regulators
+    if not node.startswith("reg"):
+        nodesA_filtered.append(node)
+        busVpuA_BC_filtered.append(voltage)
+        
+busVpuB_BC=(DSSCircuit.AllNodeVmagPUByPhase(2))#phase 2
+nodesB=(DSSCircuit.AllNodeNamesByPhase(2))#phase 2
+for node, voltage in zip(nodesB, busVpuB_BC):#remove voltage regulators
+    if not node.startswith("reg"):
+        nodesB_filtered.append(node)
+        busVpuB_BC_filtered.append(voltage)
+        
+busVpuC_BC=(DSSCircuit.AllNodeVmagPUByPhase(3))#phase 3
+nodesC=(DSSCircuit.AllNodeNamesByPhase(3))#phase 3
+for node, voltage in zip(nodesC, busVpuC_BC):#remove voltage regulators
+    if not node.startswith("reg"):
+        nodesC_filtered.append(node)
+        busVpuC_BC_filtered.append(voltage)
+
+#Create figure
+plt.figure(figsize=(15,4))
+plt.suptitle('Voltage at each node')
+         
+plt.subplot(1,3,1)
+plt.title('Phase 1')
+plt.scatter(nodesA_filtered,busVpuA_BC_filtered)
+plt.xticks(rotation=90)
+
+plt.subplot(1,3,2)
+plt.title('Phase 2')
+plt.scatter(nodesB_filtered,busVpuB_BC_filtered,color='g')
+plt.xticks(rotation=90)
+
+plt.subplot(1,3,3)
+plt.title('Phase 3')
+plt.scatter(nodesC_filtered,busVpuC_BC_filtered, color='r')
+plt.xticks(rotation=90)
+
+plt.show()
