@@ -13,14 +13,14 @@ BatchEdit Load.s728  daily=indprofile
 BatchEdit Load.s737a daily=indprofile
 BatchEdit Load.s738a daily=indprofile
 
-BatchEdit PVSystem.PV_1 pmpp=400
-BatchEdit PVSystem.PV_2 pmpp=400
-BatchEdit PVSystem.PV_3 pmpp=400
-BatchEdit PVSystem.PV_4 pmpp=400
-BatchEdit PVSystem.PV_5 pmpp=400
-BatchEdit PVSystem.PV_6 pmpp=400
-BatchEdit PVSystem.PV_7 pmpp=400
-BatchEdit PVSystem.PV_8 pmpp=400
+BatchEdit PVSystem.PV_1 pmpp=680 kva a=700
+BatchEdit PVSystem.PV_2 pmpp=680 kva a=700
+BatchEdit PVSystem.PV_3 pmpp=680 kva a=700
+BatchEdit PVSystem.PV_4 pmpp=680 kva a=700
+BatchEdit PVSystem.PV_5 pmpp=680 kva a=700
+BatchEdit PVSystem.PV_6 pmpp=680 kva a=700
+BatchEdit PVSystem.PV_7 pmpp=680 kva a=700
+BatchEdit PVSystem.PV_8 pmpp=680 kva a=700
 
 Set Loadmult=1
 Set VoltageBases = "230,4.8,0.48"
