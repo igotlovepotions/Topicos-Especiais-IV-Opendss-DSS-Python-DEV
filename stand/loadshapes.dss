@@ -1,3 +1,5 @@
+Set normvminpu=0.93
+Set normvmaxpu=1.05
 
 New LoadShape.Irrad npts=24 interval=1 mult=[0 0 0 0 0 0 .10 .30 .50 .70 .85 .95 1.0 .95 .85 .60 .35 .10 0 0 0 0 0]
 

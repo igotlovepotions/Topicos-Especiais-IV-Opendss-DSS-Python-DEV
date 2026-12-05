@@ -55,6 +55,7 @@ New EnergyMeter.ILHA element=Line.L6 terminal=1
 Set Losses=True
 
 Open Line.L6 Term=1
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\8
 
 Set mode=daily
 Set number=24
@@ -67,7 +68,6 @@ Solve
 CloseDI
 
 
-Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\8
 
 Export Voltages voltages.csv
 Export Overloads overloads.csv

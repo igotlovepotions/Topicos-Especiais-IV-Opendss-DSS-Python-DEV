@@ -27,6 +27,7 @@ New Storage.BESS_CENTRAL phases=3 bus1=703.1.2.3 kv=4.8 conn=delta pf=1 kWrated=
 Set Loadmult=1
 Set VoltageBases = "230,4.8,0.48"
 CalcVoltageBases
+New EnergyMeter.METER element=Transformer.SubXF terminal=2 
 
 New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
 New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
@@ -34,6 +35,7 @@ New Monitor.V799_VI element=Transformer.SubXF terminal=2 mode=0
 New Monitor.V799_potencia element=Transformer.SubXF terminal=2 mode=1
 New Monitor.BESS_CENTRAL_potencia element=Storage.BESS_CENTRAL terminal=1 mode=1
 New Monitor.BESS_CENTRAL_variables element=Storage.BESS_CENTRAL terminal=1 mode=3
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\7
 
 Set mode=daily
 Set number=24
@@ -46,7 +48,6 @@ Solve
 CloseDI
 
 
-Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\7
 
 Export Voltages voltages.csv
 Export Overloads overloads.csv

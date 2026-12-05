@@ -47,11 +47,13 @@ New Monitor.Storage7_potencia  element=Storage.Storage7 terminal=1 mode=1
 New Monitor.Storage7_variables element=Storage.Storage7 terminal=1 mode=3
 New Monitor.Storage8_potencia  element=Storage.Storage8 terminal=1 mode=1
 New Monitor.Storage8_variables element=Storage.Storage8 terminal=1 mode=3
+New EnergyMeter.METER element=Transformer.SubXF terminal=2 
 
 New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
 New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
 New Monitor.V799_VI element=Transformer.SubXF terminal=2 mode=0
 New Monitor.V799_potencia element=Transformer.SubXF terminal=2 mode=1
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\6
 
 Set mode=daily
 Set number=24
@@ -63,7 +65,6 @@ Set DIVerbose=true
 Solve
 CloseDI
 
-Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\6
 
 Export Voltages voltages.csv
 Export Overloads overloads.csv
