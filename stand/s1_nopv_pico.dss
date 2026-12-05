@@ -1,0 +1,41 @@
+Clear
+Set DefaultBaseFrequency=60
+Set DataPath=C:\Users\amy\Desktop\37Bus\stand
+
+Redirect ieee37.dss
+Redirect loadshapes.dss
+
+BatchEdit Load.s701b daily=indprofile
+BatchEdit Load.s701c daily=indprofile
+BatchEdit Load.s718a daily=indprofile
+BatchEdit Load.s728  daily=indprofile
+BatchEdit Load.s737a daily=indprofile
+BatchEdit Load.s738a daily=indprofile
+
+Set Loadmult=1.0
+Set VoltageBases = "230,4.8,0.48"
+CalcVoltageBases
+
+New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
+New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
+New Monitor.V799_VI element=Transformer.SubXF terminal=2 mode=0
+New Monitor.V799_potencia element=Transformer.SubXF terminal=2 mode=1
+
+Set mode=daily
+Set number=24
+Set Stepsize=1h
+
+Set DemandInterval=true
+Set overloadreport=true
+Set voltexceptionreport=true
+Set DIVerbose=true
+Solve
+CloseDI
+
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\1
+
+Export Voltages voltages.csv
+Export Overloads overloads.csv
+Export Losses losses.csv
+Export Generators generators.csv
+Export monitors all

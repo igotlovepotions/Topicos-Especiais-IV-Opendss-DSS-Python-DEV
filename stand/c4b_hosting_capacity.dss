@@ -1,0 +1,46 @@
+! CENARIO 4b - HOSTING CAPACITY: aumento gradativo da geracao PV
+! Requer c4_pv_pico.dss ja compilado e resolvido (rodar apos c4).
+! GeneratorsMult escala pmpp de todos os PVSystem.
+! Para cada nivel: resolve, exporta tensoes/sobrecargas.
+
+! ----- nivel 1.1x -----
+Set GeneratorsMult=1.1
+Solve
+Set DataPath=D:\projetos\opendss\trab\934\resultados\c4b_hosting_1p1
+Export Voltages voltages_1p1.csv
+Export Overloads overloads_1p1.csv
+Export Losses losses_1p1.csv
+
+! ----- nivel 1.25x -----
+Set GeneratorsMult=1.25
+Solve
+Set DataPath=D:\projetos\opendss\trab\934\resultados\c4b_hosting_1p25
+Export Voltages voltages_1p25.csv
+Export Overloads overloads_1p25.csv
+Export Losses losses_1p25.csv
+
+! ----- nivel 1.5x -----
+Set GeneratorsMult=1.5
+Solve
+Set DataPath=D:\projetos\opendss\trab\934\resultados\c4b_hosting_1p5
+Export Voltages voltages_1p5.csv
+Export Overloads overloads_1p5.csv
+Export Losses losses_1p5.csv
+
+! ----- nivel 1.75x -----
+Set GeneratorsMult=1.75
+Solve
+Set DataPath=D:\projetos\opendss\trab\934\resultados\c4b_hosting_1p75
+Export Voltages voltages_1p75.csv
+Export Overloads overloads_1p75.csv
+Export Losses losses_1p75.csv
+
+! ----- nivel 2.0x -----
+Set GeneratorsMult=2.0
+Solve
+Set DataPath=D:\projetos\opendss\trab\934\resultados\c4b_hosting_2p0
+Export Voltages voltages_2p0.csv
+Export Overloads overloads_2p0.csv
+Export Losses losses_2p0.csv
+
+Set GeneratorsMult=1.0
