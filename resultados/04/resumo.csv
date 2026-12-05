@@ -1,0 +1,17 @@
+metrica,valor
+V máx (pu),1.0384043068954834
+V mín (pu),0.9735672743102753
+nós-hora com sobretensão,0.0
+nós-hora com subtensão,0.0
+linhas sobrecarregadas,0.0
+carreg. máx linha (pu),0.7084123083249356
+trafos sobrecarregados,0.0
+carreg. máx trafo (pu),0.9288196864058579
+fluxo reverso máx (kW),957.9842752666115
+horas com fluxo reverso,7.0
+energia das cargas (kWh),35169.93342386189
+energia do PV (kWh),21732.72746421912
+storage descarregado (kWh),0.0
+perdas (kWh),910.2755845854568
+perdas (% da carga),2.5882209488854433
+sobrevivência da ilha (h),
