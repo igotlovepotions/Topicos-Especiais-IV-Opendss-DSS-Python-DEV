@@ -11,6 +11,8 @@ New XYcurve.PvsT npts=4 xarray=[0 25 75 100] yarray=[1.2 1.0 .8 .6]
 
 New LoadShape.BESS_daily npts=24 interval=1 mult=[0.30 0.30 0.25 0.25 0.25 0.30 0.35 0.30 0.10 -0.60 -0.90 -1.00 -1.00 -0.90 -0.60 -0.20 0.00 0.30 0.50 0.60 0.60 0.50 0.40 0.35]
 
+New LoadShape.dispatch_shape npts=24 interval=1 mult=[0.30 0.30 0.25 0.25 0.25 0.30 0.35 0.30 0.10 -0.60 -0.90 -1.00 -1.00 -0.90 -0.60 -0.20 0.00 0.30 0.50 0.60 0.60 0.50 0.40 0.35]
+
 New XYcurve.PvsT npts=4  xarray=[0 25 75 100] yarray=[1.2 1 .8 .6]
 
 New XYcurve.Effic npts=4  xarray=[.1 .2 .4 1]   yarray=[0.86 .9 .93 .97]

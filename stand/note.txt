@@ -1,0 +1,11 @@
+deu 307 e pouco pq as cargas deu 2457kw 
+
+aumentar o kva pq se nao nao dava overload pq limitava
+
+
+do storage dfeu 11kwh de fluxo reverso , isso por 8 deu 1430 pra cada storage,
+o pico de fluxo foi 1948 entao deu 250 de kwarated 
+
+
+
+20% entao comeca com 286 , pra criar o loadshape 
