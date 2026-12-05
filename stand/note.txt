@@ -8,4 +8,11 @@ o pico de fluxo foi 1948 entao deu 250 de kwarated
 
 
 
-20% entao comeca com 286 , pra criar o loadshape 
+20% entao comeca com 286 , pra criar o loadshape tem que tirar esse 286 do total pra rodar
+
+12k de central nao deu ele ainda enchia, subi pra 13k
+
+os central e distrbuido tem curvas diferentes, eu deveria ter so aumentado a potencia ao inves de ajeitar as curvas, juro
+
+aumentei o kwrated dos distrbuidos pra ficar mais facil , esse negocio de curvas eu nao entendo bulhufas
+
