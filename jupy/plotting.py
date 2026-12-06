@@ -48,22 +48,68 @@ def plotar(res, cfg):
     plt.show()
 
     # pv power
+    # if cfg["pv"]:
+    #     res[" pv_kW"].plot(figsize=(6, 3))
+    #     formatar('PV System Outputs', 'kW', cfg)
+    #     res["pv_kvar"].plot(figsize=(6, 3))
+    #     formatar('PV System Outputs', 'kvar', cfg)
+    #     plt.show()
+    # # storage power
+    # if cfg["storage"]:
+    #     res["sto_kW"].plot(figsize=(6, 3))
+    #     formatar('Storage System Outputs', 'kW', cfg)
+    #     plt.show()
+    #     res["sto_kvar"].plot(figsize=(6, 3))
+    #     formatar('Storage System Outputs', 'kvar', cfg)
+    #     plt.show()
+
     if cfg["pv"]:
-        res["pv_kW"].plot(figsize=(6, 3))
-        formatar('PV System Outputs', 'kW', cfg)
-        plt.show()
-        res["pv_kvar"].plot(figsize=(6, 3))
-        formatar('PV System Outputs', 'kvar', cfg)
-        plt.show()
-    # storage power
+        fig, axes = plt.subplots(1, 2, figsize=(12, 6))
+        res["pv_kW"].plot(ax=axes[0], linewidth=0.8)
+        axes[0].set_title('PV active power', fontsize=9)
+        axes[0].set_ylabel('kW', fontsize=8)
+        axes[0].set_xlabel('hour', fontsize=8)
+        axes[0].set_xticks(range(0, cfg["simulation_time"] + 1, 3))
+        axes[0].tick_params(labelsize=8)
+        res["pv_kvar"].plot(ax=axes[1], linewidth=0.8)
+        axes[1].set_title('PV reactive power', fontsize=9)
+        axes[1].set_ylabel('kvar', fontsize=8)
+        axes[1].set_xlabel('hour', fontsize=8)
+        axes[1].set_xticks(range(0, cfg["simulation_time"] + 1, 3))
+        axes[1].tick_params(labelsize=8)
+
     if cfg["storage"]:
-        res["sto_kW"].plot(figsize=(6, 3))
-        formatar('Storage System Outputs', 'kW', cfg)
-        plt.show()
-        res["sto_kvar"].plot(figsize=(6, 3))
-        formatar('Storage System Outputs', 'kvar', cfg)
-        plt.show()
+        fig, axes = plt.subplots(1, 2, figsize=(12, 6))
+        res["sto_kW"].plot(ax=axes[0], linewidth=0.8)
+        axes[0].set_title('Storage active power', fontsize=9)
+        axes[0].set_ylabel('kW', fontsize=8)
+        axes[0].set_xlabel('hour', fontsize=8)
+        axes[0].set_xticks(range(0, cfg["simulation_time"] + 1, 3))
+        axes[0].tick_params(labelsize=8)
+        res["sto_kvar"].plot(ax=axes[1], linewidth=0.8)
+        axes[1].set_title('Storage reactive power', fontsize=9)
+        axes[1].set_ylabel('kvar', fontsize=8)
+        axes[1].set_xlabel('hour', fontsize=8)
+        axes[1].set_xticks(range(0, cfg["simulation_time"] + 1, 3))
+        axes[1].tick_params(labelsize=8)
+
+        fig, axes = plt.subplots(2, 1, figsize=(10, 6))
+    # if cfg["pv"]:
         
+    #     fig, axes = plt.subplots(2, 1, figsize=(10, 6))
+
+    #     res[" pv_kW"].plot(ax=axes[0])
+    #     axes[0].set_title("PV Active Power (kW)")
+
+    #     res["pv_kvar"].plot(ax=axes[1])
+    #     axes[1].set_title("PV Reactive Power (kvar)")
+
+    #     plt.tight_layout()
+    #     plt.show()
+
+
+
+
     # transformer e line amps
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
     res["trafo_pu"].plot(ax=axes[0], linewidth=0.8)

@@ -5,14 +5,40 @@ Set DataPath=C:\Users\amy\Desktop\37Bus\stand
 Redirect ieee37.dss
 Redirect loadshapes.dss
 
-BatchEdit Load.s701b daily=indprofile
-BatchEdit Load.s701c daily=indprofile
-BatchEdit Load.s718a daily=indprofile
-BatchEdit Load.s728  daily=indprofile
-BatchEdit Load.s737a daily=indprofile
-BatchEdit Load.s738a daily=indprofile
+BatchEdit Load.S701b daily=indprofile
+BatchEdit Load.S701c daily=indprofile
+BatchEdit Load.S718a daily=indprofile
+BatchEdit Load.S728  daily=indprofile
+BatchEdit Load.S737a daily=indprofile
+BatchEdit Load.S738a daily=indprofile
 
-New PVSystem.PV_C phases=3 bus1=703.1.2.3 kv=4.8 conn=delta irrad=1.0 pmpp=5440 kva=6000 temperature=25 pf=1 %cutin=0.05 %cutout=0.05 effcurve=Effic  P-TCurve=PvsT Daily=Irrad Tdaily=Temp
+
+BatchEdit Load.S701a daily=resdprofile
+BatchEdit Load.S712c daily=resdprofile
+BatchEdit Load.S713c daily=resdprofile
+BatchEdit Load.S714a daily=resdprofile
+BatchEdit Load.S714b daily=resdprofile
+BatchEdit Load.S720c daily=resdprofile
+BatchEdit Load.S722b daily=resdprofile
+BatchEdit Load.S722c daily=resdprofile
+BatchEdit Load.S724b daily=resdprofile
+BatchEdit Load.S725b daily=resdprofile
+BatchEdit Load.S727c daily=resdprofile
+BatchEdit Load.S729a daily=resdprofile
+BatchEdit Load.S730c daily=resdprofile
+BatchEdit Load.S731b daily=resdprofile
+BatchEdit Load.S732c daily=resdprofile
+BatchEdit Load.S733a daily=resdprofile
+BatchEdit Load.S734c daily=resdprofile
+BatchEdit Load.S735c daily=resdprofile
+BatchEdit Load.S736b daily=resdprofile
+BatchEdit Load.S740c daily=resdprofile
+BatchEdit Load.S741c daily=resdprofile
+BatchEdit Load.S742a daily=resdprofile
+BatchEdit Load.S742b daily=resdprofile
+BatchEdit Load.S744a daily=resdprofile
+
+New PVSystem.PV_C phases=3 bus1=703.1.2.3 kv=4.8 conn=delta irrad=1.0 pmpp=4880 kva=5680 temperature=25 pf=1 %cutin=0.05 %cutout=0.05 effcurve=Effic  P-TCurve=PvsT Daily=Irrad Tdaily=Temp
 New Monitor.pvc_potencia element=PVSystem.PV_C terminal=1 mode=1
 New Monitor.pvc_variables element=PVSystem.PV_C terminal=1 mode=3
 
@@ -25,7 +51,7 @@ New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
 New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
 New Monitor.V799_VI element=Transformer.SubXF terminal=2 mode=0
 New Monitor.V799_potencia element=Transformer.SubXF terminal=2 mode=1
-Set DataPath=C:\Users\amy\Desktop\37Bus\resultados\5.1
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultados\scenario_05_1_pv_high_capacity
 
 Set mode=daily
 Set number=24

@@ -1,7 +1,7 @@
 import copy
 import dss
 
-PASTA = r"C:\Users\amy\Desktop\37Bus\jupy"      # pasta onde está o ieee37.dss
+PASTA = r"C:\Users\amy\Desktop\37Bus\stand"      # pasta onde está o ieee37.dss
 
 DSS = dss.DSS
 DSSText = DSS.Text
@@ -9,6 +9,7 @@ DSSText = DSS.Text
 barras_pv = ["728.1.2.3", "733.1.2.3", "737.1.2.3", "740.1.2.3","718.1.2.3", "720.1.2.3", "722.1.2.3", "742.1.2.3"]
 
 config = {
+    "circuito": "ieee37.dss",
     "nome": "base",
     "simulation_time": 24,
     "loadmult": 1,
@@ -42,11 +43,11 @@ config = {
     "hora_ilha": 17,
     "n_corte": 0,
     "cargas_ilha": [("S736b", 42), ("S741c", 42), ("S732c", 42), ("S734c", 42), ("S735c", 85),("S733a", 85), ("S740c", 85), ("S738a", 126), ("S737a", 140)],
-    # curvas: valores do v4, trocar pelos seus
+    "criar_curvas": True,
     "curvas": {
         "irrad": [0, 0, 0, 0, 0, 0, .1, .2, .3, .5, .8, .9, 1.0, 1.0, .99, .9, .7, .4, .1, 0, 0, 0, 0, 0],
         "temp": [25, 25, 25, 25, 25, 25, 25, 25, 35, 40, 45, 50, 60, 60, 55, 40, 35, 30, 25, 25, 25, 25, 25, 25],
-        "dispatch": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -.019, -.091, -.149, -.142, -.151, -.134, 0, 0, 0, 0, 0, 0, 0, 0],
+        "dispatch": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.650, -0.850, -1, -0.97, -0.977, -0.93, -0.496, 0, 0.75, 0.875, 0.875, 0.875, 0.875, 0.875],
         "carga_resd": [0.45, 0.40, 0.37, 0.35, 0.35, 0.40, 0.55, 0.65, 0.60, 0.50, 0.45, 0.45, 0.50, 0.48, 0.45, 0.45, 0.50, 0.65, 0.85, 0.95, 1.00, 0.95, 0.80, 0.60],
         "carga_ind": [0.30, 0.28, 0.27, 0.27, 0.30, 0.35, 0.50, 0.70, 0.88, 0.95, 1.00, 1.00, 0.90, 0.95, 1.00, 0.98, 0.92, 0.80, 0.65, 0.50, 0.42, 0.38, 0.34, 0.32],
         "cargas_ind": ['s701b', 's701c', 's718a', 's728', 's737a', 's738a'],
@@ -56,34 +57,36 @@ config = {
 }
 
 def novo_cenario(base, **mudancas):
-    # copia o config base e muda só o que foi pedido (dicts são mesclados)
     cfg = copy.deepcopy(base)
     for k, v in mudancas.items():
-        if isinstance(v, dict) and isinstance(cfg.get(k), dict):
+        if k in cfg["curvas"]:
+            cfg["curvas"][k] = v
+        elif isinstance(v, dict) and isinstance(cfg.get(k), dict):
             cfg[k].update(v)
         else:
             cfg[k] = v
     return cfg
-
 
 def lst(x):
     return "[" + " ".join(str(i) for i in x) + "]"
 
 
 def get_element_names(DSSCircuit, show=False):
+    def limpa(lista):
+        return [n for n in lista if n.upper() != "NONE"]
+
     nomes = {
-        "loads":    list(DSSCircuit.Loads.AllNames),
-        "buses":    list(DSSCircuit.AllBusNames),
-        "trafos":   [n for n in DSSCircuit.Transformers.AllNames if 'reg' not in n.lower()],
-        "lines":    list(DSSCircuit.Lines.AllNames),
-        "pvs":      list(DSSCircuit.PVSystems.AllNames),
-        "storages": list(DSSCircuit.Storages.AllNames),
+        "loads":    limpa(DSSCircuit.Loads.AllNames),
+        "buses":    limpa(DSSCircuit.AllBusNames),
+        "trafos":   [n for n in limpa(DSSCircuit.Transformers.AllNames) if 'reg' not in n.lower()],
+        "lines":    limpa(DSSCircuit.Lines.AllNames),
+        "pvs":      limpa(DSSCircuit.PVSystems.AllNames),
+        "storages": limpa(DSSCircuit.Storages.AllNames),
     }
     if show:
         for k, v in nomes.items():
             print('N', k, ':', len(v), v)
     return nomes
-
 
 def criar_curvas(DSSCircuit, cfg):
     c = cfg["curvas"]
@@ -104,20 +107,30 @@ def criar_curvas(DSSCircuit, cfg):
 
 
 def pvsystem(nome, phases, bus1, pmpp, kva, kv, conn):
+    if isinstance(nome, str): nome = [nome]
+    if isinstance(bus1, str): bus1 = [bus1]
+    cmds = []
     for n, b in zip(nome, bus1):
         cmd = (f"New PVSystem.{n} phases={phases} bus1={b} kv={kv} conn={conn} "
                f"irrad=1.0 pmpp={pmpp} kva={kva} temperature=25 pf=1 "
                f"%cutin=0.05 %cutout=0.05 effcurve=Effic P-tcurve=PvsT "
                f"Daily=Irrad Tdaily=Temp")
         DSSText.Command = cmd
+        cmds.append(cmd)
+    return cmds
 
 
 def storage(nome, phases, bus1, kv, conn, kWrated, kWhrated, stored, reserve):
+    if isinstance(nome, str): nome = [nome]
+    if isinstance(bus1, str): bus1 = [bus1]
+    cmds = []
     for n, b in zip(nome, bus1):
-        DSSText.Command = (f"New Storage.{n} phases={phases} bus1={b} kv={kv} conn={conn} "
-                           f"kWrated={kWrated} kWhrated={kWhrated} %stored={stored} %reserve={reserve} "
-                           f"effcurve=Effic dispmode=follow daily=dispatch_shape pf=1")
-
+        cmd = (f"New Storage.{n} phases={phases} bus1={b} kv={kv} conn={conn} "
+               f"kWrated={kWrated} kWhrated={kWhrated} %stored={stored} %reserve={reserve} "
+               f"effcurve=Effic dispmode=follow daily=dispatch_shape pf=1")
+        DSSText.Command = cmd
+        cmds.append(cmd)
+    return cmds
 
 def ilhamento(linhailha, cargas_ilha, n_corte, nomes_sto, nomes_pv):
     DSSText.Command = f"Open Line.{linhailha} Term=1"

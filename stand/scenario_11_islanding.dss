@@ -6,13 +6,38 @@ Redirect ieee37.dss
 Redirect loadshapes.dss
 Redirect pvsystem.dss
 
-BatchEdit Load.s701b daily=indprofile
-BatchEdit Load.s701c daily=indprofile
-BatchEdit Load.s718a daily=indprofile
-BatchEdit Load.s728  daily=indprofile
-BatchEdit Load.s737a daily=indprofile
-BatchEdit Load.s738a daily=indprofile
+BatchEdit Load.S701b daily=indprofile
+BatchEdit Load.S701c daily=indprofile
+BatchEdit Load.S718a daily=indprofile
+BatchEdit Load.S728  daily=indprofile
+BatchEdit Load.S737a daily=indprofile
+BatchEdit Load.S738a daily=indprofile
 
+
+BatchEdit Load.S701a daily=resdprofile
+BatchEdit Load.S712c daily=resdprofile
+BatchEdit Load.S713c daily=resdprofile
+BatchEdit Load.S714a daily=resdprofile
+BatchEdit Load.S714b daily=resdprofile
+BatchEdit Load.S720c daily=resdprofile
+BatchEdit Load.S722b daily=resdprofile
+BatchEdit Load.S722c daily=resdprofile
+BatchEdit Load.S724b daily=resdprofile
+BatchEdit Load.S725b daily=resdprofile
+BatchEdit Load.S727c daily=resdprofile
+BatchEdit Load.S729a daily=resdprofile
+BatchEdit Load.S730c daily=resdprofile
+BatchEdit Load.S731b daily=resdprofile
+BatchEdit Load.S732c daily=resdprofile
+BatchEdit Load.S733a daily=resdprofile
+BatchEdit Load.S734c daily=resdprofile
+BatchEdit Load.S735c daily=resdprofile
+BatchEdit Load.S736b daily=resdprofile
+BatchEdit Load.S740c daily=resdprofile
+BatchEdit Load.S741c daily=resdprofile
+BatchEdit Load.S742a daily=resdprofile
+BatchEdit Load.S742b daily=resdprofile
+BatchEdit Load.S744a daily=resdprofile
 BatchEdit PVSystem.PV_1 pmpp=680 kva=700
 BatchEdit PVSystem.PV_2 pmpp=680 kva=700
 BatchEdit PVSystem.PV_3 pmpp=680 kva=700
@@ -62,7 +87,7 @@ New Monitor.L6_VI element=Line.L6 terminal=1 mode=0
 New EnergyMeter.METER element=Transformer.SubXF terminal=2
 New EnergyMeter.ILHA element=Line.L6 terminal=1
 
-Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\11
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\scenario_11_islanding
 
 Set mode=daily
 Set Stepsize=1h
