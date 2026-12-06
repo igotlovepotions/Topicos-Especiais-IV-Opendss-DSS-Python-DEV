@@ -1,0 +1,68 @@
+! cen02_pv1_h12: so PV_3 na ilha, abertura as 12h
+Set DataPath=C:\Users\amy\Desktop\37Bus\stand
+Redirect base_ilha.dss
+
+! parametros do cenario
+Var @lmult=1.0
+Var @soc=50
+Var @nC=12
+Var @n0=3
+Var @n1=3
+Var @n2=3
+Var @n3=3
+
+BatchEdit Storage.* %stored=@soc
+Set Loadmult=@lmult
+
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\cen02_pv1_h12
+Set mode=daily
+Set Stepsize=1h
+Set DemandInterval=true
+Set overloadreport=true
+Set voltexceptionreport=true
+Set DIVerbose=true
+
+! fase 1: rede conectada
+Set number=@nC
+Solve
+
+! abre a chave L6 e forma a ilha (storages 2, 3 e 4, PV_2, PV_3 e PV_4 dentro)
+Open Line.L6 Term=1
+Edit PVSystem.PV_2 enabled=no
+Edit PVSystem.PV_4 enabled=no
+New InvControl.StoCtrl DERList=[Storage.Storage2,Storage.Storage3,Storage.Storage4] mode=GFM
+BatchEdit Storage.Storage2 State=Discharging ControlMode=GFM
+BatchEdit Storage.Storage3 State=Discharging ControlMode=GFM
+BatchEdit Storage.Storage4 State=Discharging ControlMode=GFM
+
+! ilha completa
+Set number=@n0
+Solve
+
+! corte de carga etapa 1
+Edit Load.S736b enabled=no
+Edit Load.S741c enabled=no
+Edit Load.S732c enabled=no
+Edit Load.S734c enabled=no
+Set number=@n1
+Solve
+
+! corte de carga etapa 2
+Edit Load.S735c enabled=no
+Edit Load.S731b enabled=no
+Edit Load.S730c enabled=no
+Set number=@n2
+Solve
+
+! corte de carga etapa 3
+Edit Load.S733a enabled=no
+Edit Load.S740c enabled=no
+Set number=@n3
+Solve
+
+CloseDI
+
+Export Voltages voltages.csv
+Export Overloads overloads.csv
+Export Losses losses.csv
+Export monitors all

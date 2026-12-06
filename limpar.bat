@@ -1,15 +1,19 @@
 @echo off
 cd /d "%~dp0"
 
-if exist resultadospy rmdir /s /q resultadospy
-mkdir resultadospy
+echo Cleaning previous results...
 
+if exist resultadospy rmdir /s /q resultadospy
 if exist resultadosstand rmdir /s /q resultadosstand
+
+mkdir resultadospy
 mkdir resultadosstand
 
-if not exist results mkdir results
+for %%N in (01 02 03 04 05 05_1 06 07 08 09 10 11 12 13) do (
+    mkdir "resultadospy\scenario_%%N"
+    mkdir "resultadosstand\scenario_%%N"
+)
 
-for %%N in (1 2 3 4 5 5.1 6 7 8 9 10) do mkdir "results\%%N"
-
-echo Sumiu
+echo.
+echo Results directories created successfully.
 pause
