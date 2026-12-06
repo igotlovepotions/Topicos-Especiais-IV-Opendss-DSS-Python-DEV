@@ -1,0 +1,9 @@
+r1 = rodar("sim1")
+r3 = rodar("sim3", pv=True)
+r5 = rodar("sim5", pv=True, pv_params=PV_ALTO)
+r7 = rodar("sim7", pv=True, pv_params=PV_ALTO, storage=True, storage_params=STO_CENTRAL)
+r8 = rodar("sim8", pv=True, pv_params=PV_ALTO, storage=True, storage_params=STO_CENTRAL, ilhamento=True)
+
+boxplot_tensao_hora(r5, r5["cfg"])
+boxplot_cenarios(resultados, "tensoes")     # ou "linha_pu", "trafo_pu"
+tabela_resumo(resultados)

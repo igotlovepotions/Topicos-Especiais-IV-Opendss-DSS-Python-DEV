@@ -36,7 +36,7 @@ New Monitor.V799_VI element=Transformer.SubXF terminal=2 mode=0
 New Monitor.V799_potencia element=Transformer.SubXF terminal=2 mode=1
 New Monitor.BESS_CENTRAL_potencia element=Storage.BESS_CENTRAL terminal=1 mode=1
 New Monitor.BESS_CENTRAL_variables element=Storage.BESS_CENTRAL terminal=1 mode=3
-Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\7
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultados\7
 
 Set mode=daily
 Set number=24

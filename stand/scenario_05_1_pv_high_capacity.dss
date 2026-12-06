@@ -25,7 +25,7 @@ New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
 New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
 New Monitor.V799_VI element=Transformer.SubXF terminal=2 mode=0
 New Monitor.V799_potencia element=Transformer.SubXF terminal=2 mode=1
-Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\5.1
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultados\5.1
 
 Set mode=daily
 Set number=24

@@ -55,7 +55,7 @@ New EnergyMeter.ILHA element=Line.L6 terminal=1
 Set Losses=True
 
 Open Line.L6 Term=1
-Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\8
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultados\8
 
 Set mode=daily
 Set Stepsize=1h
@@ -99,7 +99,7 @@ Var @soc=50
 BatchEdit storage.* %stored=@soc
 Set Loadmult=@lmult
 
-Set DataPath=C:\Users\amy\Desktop\37Bus\resultadosstand\ilha_h12
+Set DataPath=C:\Users\amy\Desktop\37Bus\resultados\ilha_8
 Set mode=daily
 Set Stepsize=1h
 Set DemandInterval=true
