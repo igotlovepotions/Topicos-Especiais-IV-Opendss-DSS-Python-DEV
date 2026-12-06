@@ -1,7 +1,7 @@
 from elements import *
 from powerflow import powerflow
 from metrics import resumo, imprimir_resumo, tabela_resumo
-from plotting import plotar, plota_violacoes, boxplot_tensao_hora, boxplot_cenarios
+from plotting import plotar, plota_violacoes, boxplot_tensao_hora, boxplot_cenarios, plot_tensao_barras, comparar_cenarios, relatorio
 from exports import salvar, carregar
 
 import io, contextlib
@@ -135,7 +135,7 @@ def varredura_pv(fatores, nome='Varredura PV (1ª violação)', **alt):
     display(tab.round(3))
     imprimir_resumo(r, nome)
     plotar(res, cfg)
-    plota_violacoes(res, cfg)
+   # plota_violacoes(res, cfg)
     return tab
 
 
