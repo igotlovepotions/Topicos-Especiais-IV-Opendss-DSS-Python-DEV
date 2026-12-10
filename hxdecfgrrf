@@ -1,0 +1,30 @@
+In OpenDSS, controlling a battery inverter involves two distinct control elements working with a Storage object: StorageController handles active power (kW/kA) dispatch and peak shaving/charging, while InvControl handles voltage-dependent smart inverter functions (like Volt-Var and Volt-Watt) or grid-forming (GFM) mode. Both can operate on the same Storage elements simultaneously. [1] (https://opendss.epri.com/InvControl.html), [2] (https://opendss.epri.com/StorageController.html), [3] (https://sourceforge.net/p/electricdss/discussion/861977/thread/59128ca9de/), [4] (https://dss-extensions.org/dss-format/InvControl.html), [5] (https://www.scribd.com/document/585254545/Storage)
+
+How the Pieces Fit Together
+
+• Storage (PCE): Models the battery energy capacity (kWhrated, %stored, %reserve), inverter ratings (kva, kWrated), losses, and direct functions (constant PF, constant kvar, power limits). When a StorageController takes over, the Storage element's dispatch mode shifts to EXTERNAL. [1] (https://opendss.epri.com/Storage.html), [2] (https://sourceforge.net/p/electricdss/discussion/861977/thread/59128ca9de/), [3] (https://opendss.epri.com/InvControl.html), [4] (https://www.scribd.com/document/585254545/Storage)
+• StorageController: Monitors a reference element (Element, Terminal)—commonly a Line, Transformer, or Generator—and dispatches a fleet of Storage elements (ElementList, or all storage if omitted) to keep monitored kW or current within target bands. See the OpenDSS StorageController documentation or the DSS-Extensions StorageController reference for full property tables. [1] (https://dss-extensions.org/dss-format/StorageController.html), [2] (https://opendss.epri.com/StorageController.html)
+• InvControl: Targets Storage (and/or PVSystem) elements via DERList to run functions that depend on power flow voltage or dynamics, such as VoltVar, VoltWatt, DynamicReacCurr, WattPF, WattVar, AVR, or GFM. [1] (https://dss-extensions.org/dss-format/InvControl.html), [2] (https://opendss.epri.com/InvControl.html), [3] (https://sourceforge.net/p/electricdss/discussion/861977/thread/59128ca9de/), [4] (https://www.scribd.com/document/585254545/Storage)
+
+Key StorageController Settings
+
+• Monitored point: Element and Terminal (plus MonPhase such as AVG) define where power or current is measured.
+• Discharge & charge targets: kWTarget (discharge target, default 8000.0) and kWTargetLow (charge target, default 4000.0), with deadband %kWBand (default 2%, i.e., +/-1%).
+• Modes & schedules: Discharge and charge modes (such as PeakShave, PeakShaveLow, I-PeakShave, I-PeakShaveLow), optional Yearly/Daily/Duty dispatch loadshapes, ResetLevel (default 0.8, between 0.2 and 1) for re-enabling discharge after hitting reserve, and DispFactor to help convergence.
+• Constraint: Never assign two StorageController elements to the same Storage device, or OpenDSS will throw an error. [1] (https://sourceforge.net/p/electricdss/discussion/861977/thread/f34a0786/), [2] (https://github.com/dss-extensions/OpenDSSDirect.jl/issues/93), [3] (https://opendss.epri.com/StorageController.html), [4] (https://dss-extensions.org/dss-format/StorageController.html)
+
+Basic Example (StorageController + InvControl)
+
+dss
+New Storage.Bat1 phases=3 bus1=LoadBus kV=0.416 kva=100 kWrated=90 kWhrated=200 %stored=80 %reserve=20
+
+New StorageController.BatCtrl Element=Line.FeederHead Terminal=1 ElementList=[Bat1]
+~ ModeDischarge=PeakShave kWTarget=500 ModeCharge=PeakShaveLow kWTargetLow=150 %kWBand=2
+
+New InvControl.BatInvCtrl DERList=[Storage.Bat1] mode=VOLTVAR vvc_curve1=MyVVCurve EventLog=yes
+Use code with caution.
+(Note: Define MyVVCurve as an XYCurve before referencing it in InvControl.)
+To tailor this setup to your simulation, let me know:
+• Control goal (peak shaving, PV smoothing, Volt-Var/Volt-Watt, or grid-forming)
+• Simulation mode (snapshot, daily/yearly QSTS, or dynamics)
+• Specific issue or error you're running into, if you have code already

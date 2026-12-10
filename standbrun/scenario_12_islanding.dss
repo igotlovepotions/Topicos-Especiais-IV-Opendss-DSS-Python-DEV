@@ -1,0 +1,131 @@
+Clear
+Set DefaultBaseFrequency=60
+Set DataPath=C:\Users\brun\Desktop\37Bus\standbrun
+
+Redirect ieee37.dss
+Redirect loadshapes.dss
+Redirect pvsystem.dss
+
+BatchEdit Load.S701b daily=indprofile
+BatchEdit Load.S701c daily=indprofile
+BatchEdit Load.S718a daily=indprofile
+BatchEdit Load.S728  daily=indprofile
+BatchEdit Load.S737a daily=indprofile
+BatchEdit Load.S738a daily=indprofile
+
+
+BatchEdit Load.S701a daily=resdprofile
+BatchEdit Load.S712c daily=resdprofile
+BatchEdit Load.S713c daily=resdprofile
+BatchEdit Load.S714a daily=resdprofile
+BatchEdit Load.S714b daily=resdprofile
+BatchEdit Load.S720c daily=resdprofile
+BatchEdit Load.S722b daily=resdprofile
+BatchEdit Load.S722c daily=resdprofile
+BatchEdit Load.S724b daily=resdprofile
+BatchEdit Load.S725b daily=resdprofile
+BatchEdit Load.S727c daily=resdprofile
+BatchEdit Load.S729a daily=resdprofile
+BatchEdit Load.S730c daily=resdprofile
+BatchEdit Load.S731b daily=resdprofile
+BatchEdit Load.S732c daily=resdprofile
+BatchEdit Load.S733a daily=resdprofile
+BatchEdit Load.S734c daily=resdprofile
+BatchEdit Load.S735c daily=resdprofile
+BatchEdit Load.S736b daily=resdprofile
+BatchEdit Load.S740c daily=resdprofile
+BatchEdit Load.S741c daily=resdprofile
+BatchEdit Load.S742a daily=resdprofile
+BatchEdit Load.S742b daily=resdprofile
+BatchEdit Load.S744a daily=resdprofile
+
+BatchEdit PVSystem.PV_1 pmpp=680 kva=700
+BatchEdit PVSystem.PV_2 pmpp=680 kva=700
+BatchEdit PVSystem.PV_3 pmpp=680 kva=700
+BatchEdit PVSystem.PV_4 pmpp=680 kva=700
+BatchEdit PVSystem.PV_5 pmpp=680 kva=700
+BatchEdit PVSystem.PV_6 pmpp=680 kva=700
+BatchEdit PVSystem.PV_7 pmpp=680 kva=700
+BatchEdit PVSystem.PV_8 pmpp=680 kva=700
+
+
+Set VoltageBases = "230,4.8,0.48"
+CalcVoltageBases
+
+New LoadShape.dispatch_shape npts=24 interval=1 mult=[0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 -0.19 -0.72 -0.87 -0.98 -0.977 -1.0 -0.959 -0.99  -0.3 0.62 0.806 0.807  0.7574 0.6460 0.511]
+
+New Storage.Storage1 phases=3 bus1=728.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta dispmode=follow model=1 daily=dispatch_shape
+New Storage.Storage2 phases=3 bus1=733.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta dispmode=follow model=1 daily=dispatch_shape
+New Storage.Storage3 phases=3 bus1=737.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta dispmode=follow model=1 daily=dispatch_shape
+New Storage.Storage4 phases=3 bus1=740.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta dispmode=follow model=1 daily=dispatch_shape
+
+New Monitor.Storage1_potencia  element=Storage.Storage1 terminal=1 mode=1
+New Monitor.Storage1_variables element=Storage.Storage1 terminal=1 mode=3
+New Monitor.Storage2_potencia  element=Storage.Storage2 terminal=1 mode=1
+New Monitor.Storage2_variables element=Storage.Storage2 terminal=1 mode=3
+New Monitor.Storage3_potencia  element=Storage.Storage3 terminal=1 mode=1
+New Monitor.Storage3_variables element=Storage.Storage3 terminal=1 mode=3
+New Monitor.Storage4_potencia  element=Storage.Storage4 terminal=1 mode=1
+New Monitor.Storage4_variables element=Storage.Storage4 terminal=1 mode=3
+
+New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
+New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
+New Monitor.V799_VI element=Transformer.SubXF terminal=2 mode=0
+New Monitor.V799_potencia element=Transformer.SubXF terminal=2 mode=1
+New Monitor.L6_potencia element=Line.L6 terminal=1 mode=1
+New Monitor.L6_VI element=Line.L6 terminal=1 mode=0
+
+New EnergyMeter.METER element=Transformer.SubXF terminal=2
+New EnergyMeter.ILHA element=Line.L6 terminal=1
+
+Set DataPath=C:\Users\brun\Desktop\37Bus\standbrun\resultados\scenario_12_islanding
+
+Set mode=daily
+Set Stepsize=1h
+Set DemandInterval=true
+Set overloadreport=true
+Set voltexceptionreport=true
+Set DIVerbose=true
+
+Set Loadmult=1
+
+Set number=19
+Open Line.L6 Term=1
+Edit PVSystem.PV_2 enabled=no
+Edit PVSystem.PV_3 enabled=no
+Edit PVSystem.PV_4 enabled=no
+
+New InvControl.StoCtrl DERList=[] mode=GFM
+BatchEdit Storage.Storage2 State=Discharging ControlMode=GFM
+BatchEdit Storage.Storage3 State=Discharging ControlMode=GFM
+BatchEdit Storage.Storage4 State=Discharging ControlMode=GFM
+
+Set number=3
+Solve
+
+Edit Load.S736b enabled=no
+Edit Load.S741c enabled=no
+Edit Load.S732c enabled=no
+Edit Load.S734c enabled=no
+Set number=3
+Solve
+
+
+Edit Load.S735c enabled=no
+Edit Load.S731b enabled=no
+Edit Load.S730c enabled=no
+Set number=3
+Solve
+
+
+Edit Load.S733a enabled=no
+Edit Load.S740c enabled=no
+Set number=3
+Solve
+
+CloseDI
+
+Export Voltages voltages.csv
+Export Overloads overloads.csv
+Export Losses losses.csv
+Export monitors all

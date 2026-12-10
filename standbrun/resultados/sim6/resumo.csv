@@ -1,0 +1,15 @@
+V máx (pu),1.0406141984074906
+V mín (pu),0.9206706809835778
+nós-hora com sobretensão,0.0
+nós-hora com subtensão,11.0
+linhas sobrecarregadas,0.0
+carreg. máx linha (pu),0.4506335812545177
+trafos sobrecarregados,0.0
+carreg. máx trafo (pu),0.5858168329728912
+fluxo reverso máx (kW),0.0
+horas com fluxo reverso,0.0
+energia das cargas (kWh),35245.43609201463
+energia do PV (kWh),33087.11155823553
+storage descarregado (kWh),9953.773373679918
+perdas (kWh),454.10198703168925
+perdas (% da carga),1.2883993997014915

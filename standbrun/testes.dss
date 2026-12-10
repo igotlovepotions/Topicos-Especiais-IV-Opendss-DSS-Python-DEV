@@ -1,0 +1,6 @@
+New Storage.Bat1 phases=3 bus1=LoadBus kV=0.416 kva=100 kWrated=90 kWhrated=200 %stored=80 %reserve=20
+
+New StorageController.BatCtrl Element=Line.FeederHead Terminal=1 ElementList=[Bat1]
+~ ModeDischarge=PeakShave kWTarget=500 ModeCharge=PeakShaveLow kWTargetLow=150 %kWBand=2
+
+New InvControl.BatInvCtrl DERList=[Storage.Bat1] mode=VOLTVAR vvc_curve1=MyVVCurve EventLog=yes
