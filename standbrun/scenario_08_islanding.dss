@@ -98,6 +98,13 @@ Open Line.L6 Term=1
 
 New InvControl.invCtrl DERList=[Storage.Storage1 Storage.Storage2 Storage.Storage3 Storage.Storage4] mode=GFM
 
+
+BatchEdit PVsystem.pv1 enabled=no
+BatchEdit PVsystem.pv2 enabled=no
+BatchEdit PVsystem.pv3 enabled=no
+BatchEdit PVsystem.pv4 enabled=no
+
+
 BatchEdit storage.Storage1  State = Discharging ControlMode = GFM 
 BatchEdit storage.Storage2  State = Discharging ControlMode = GFM 
 BatchEdit storage.Storage3  State = Discharging ControlMode = GFM 

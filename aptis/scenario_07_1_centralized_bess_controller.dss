@@ -1,0 +1,83 @@
+Clear
+Set DefaultBaseFrequency=60
+Set DataPath=C:\Users\aptis\Desktop\37Bus\aptis
+
+Redirect ieee37.dss
+Redirect loadshapes.dss
+Redirect pvsystem.dss
+
+BatchEdit Load.S701b daily=indprofile
+BatchEdit Load.S701c daily=indprofile
+BatchEdit Load.S718a daily=indprofile
+BatchEdit Load.S728  daily=indprofile
+BatchEdit Load.S737a daily=indprofile
+BatchEdit Load.S738a daily=indprofile
+
+BatchEdit Load.S701a daily=resdprofile
+BatchEdit Load.S712c daily=resdprofile
+BatchEdit Load.S713c daily=resdprofile
+BatchEdit Load.S714a daily=resdprofile
+BatchEdit Load.S714b daily=resdprofile
+BatchEdit Load.S720c daily=resdprofile
+BatchEdit Load.S722b daily=resdprofile
+BatchEdit Load.S722c daily=resdprofile
+BatchEdit Load.S724b daily=resdprofile
+BatchEdit Load.S725b daily=resdprofile
+BatchEdit Load.S727c daily=resdprofile
+BatchEdit Load.S729a daily=resdprofile
+BatchEdit Load.S730c daily=resdprofile
+BatchEdit Load.S731b daily=resdprofile
+BatchEdit Load.S732c daily=resdprofile
+BatchEdit Load.S733a daily=resdprofile
+BatchEdit Load.S734c daily=resdprofile
+BatchEdit Load.S735c daily=resdprofile
+BatchEdit Load.S736b daily=resdprofile
+BatchEdit Load.S740c daily=resdprofile
+BatchEdit Load.S741c daily=resdprofile
+BatchEdit Load.S742a daily=resdprofile
+BatchEdit Load.S742b daily=resdprofile
+BatchEdit Load.S744a daily=resdprofile
+
+!BatchEdit PVSystem.* pmpp=610 kva=710
+BatchEdit PVSystem.PV_1 pmpp=610 kva=710
+BatchEdit PVSystem.PV_2 pmpp=610 kva=710
+BatchEdit PVSystem.PV_3 pmpp=610 kva=710
+BatchEdit PVSystem.PV_4 pmpp=610 kva=710
+BatchEdit PVSystem.PV_5 pmpp=610 kva=710
+BatchEdit PVSystem.PV_6 pmpp=610 kva=710
+BatchEdit PVSystem.PV_7 pmpp=610 kva=710
+BatchEdit PVSystem.PV_8 pmpp=610 kva=710
+
+!lkwrated tava em, 2250, e kwhrated 13k originalmente
+New Storage.BESS_CENTRAL phases=3 bus1=703.1.2.3 kv=4.8 conn=delta pf=1 kWrated=2400 kWhrated=15000 %stored=10 %reserve=20 effcurve=Effic state=idling dispmode=follow model=1
+
+New StorageController.BatCtrl Element=Transformer.SubXF Terminal=1 ElementList=[BESS_CENTRAL] ModeDischarge=PeakShave kWTarget=500 ModeCharge=PeakShaveLow kWTargetLow=150 
+
+Set Loadmult=1
+Set VoltageBases = "230,4.8,0.48"
+CalcVoltageBases
+New EnergyMeter.METER element=Transformer.SubXF terminal=2 
+
+New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
+New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
+New Monitor.V799_VI element=Transformer.SubXF terminal=2 mode=0
+New Monitor.V799_potencia element=Transformer.SubXF terminal=2 mode=1
+New Monitor.BESS_CENTRAL_potencia element=Storage.BESS_CENTRAL terminal=1 mode=1
+New Monitor.BESS_CENTRAL_variables element=Storage.BESS_CENTRAL terminal=1 mode=3
+Set DataPath=C:\Users\aptis\Desktop\37Bus\aptis\resultados\scenario_07_1_centralized_bess_controller
+
+Set mode=daily
+Set number=24
+Set Stepsize=1h
+Set DemandInterval=true
+Set overloadreport=true
+Set voltexceptionreport=true
+Set DIVerbose=true
+Solve
+CloseDI
+
+Export Voltages voltages.csv
+Export Overloads overloads.csv
+Export Losses losses.csv
+Export monitors all
+

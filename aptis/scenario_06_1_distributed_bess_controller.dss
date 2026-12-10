@@ -1,0 +1,113 @@
+Clear
+Set DefaultBaseFrequency=60
+Set DataPath=C:\Users\aptis\Desktop\37Bus\aptis
+
+Redirect ieee37.dss
+Redirect loadshapes.dss
+Redirect pvsystem.dss
+
+BatchEdit Load.S701b daily=indprofile
+BatchEdit Load.S701c daily=indprofile
+BatchEdit Load.S718a daily=indprofile
+BatchEdit Load.S728  daily=indprofile
+BatchEdit Load.S737a daily=indprofile
+BatchEdit Load.S738a daily=indprofile
+
+
+BatchEdit Load.S701a daily=resdprofile
+BatchEdit Load.S712c daily=resdprofile
+BatchEdit Load.S713c daily=resdprofile
+BatchEdit Load.S714a daily=resdprofile
+BatchEdit Load.S714b daily=resdprofile
+BatchEdit Load.S720c daily=resdprofile
+BatchEdit Load.S722b daily=resdprofile
+BatchEdit Load.S722c daily=resdprofile
+BatchEdit Load.S724b daily=resdprofile
+BatchEdit Load.S725b daily=resdprofile
+BatchEdit Load.S727c daily=resdprofile
+BatchEdit Load.S729a daily=resdprofile
+BatchEdit Load.S730c daily=resdprofile
+BatchEdit Load.S731b daily=resdprofile
+BatchEdit Load.S732c daily=resdprofile
+BatchEdit Load.S733a daily=resdprofile
+BatchEdit Load.S734c daily=resdprofile
+BatchEdit Load.S735c daily=resdprofile
+BatchEdit Load.S736b daily=resdprofile
+BatchEdit Load.S740c daily=resdprofile
+BatchEdit Load.S741c daily=resdprofile
+BatchEdit Load.S742a daily=resdprofile
+BatchEdit Load.S742b daily=resdprofile
+BatchEdit Load.S744a daily=resdprofile
+
+
+!BatchEdit PVSystem.* pmpp=610 kva=710
+BatchEdit PVSystem.PV_1 pmpp=610 kva=710
+BatchEdit PVSystem.PV_2 pmpp=610 kva=710
+BatchEdit PVSystem.PV_3 pmpp=610 kva=710
+BatchEdit PVSystem.PV_4 pmpp=610 kva=710
+BatchEdit PVSystem.PV_5 pmpp=610 kva=710
+BatchEdit PVSystem.PV_6 pmpp=610 kva=710
+BatchEdit PVSystem.PV_7 pmpp=610 kva=710
+BatchEdit PVSystem.PV_8 pmpp=610 kva=710
+!dispmode=follow
+New Storage.Storage1 phases=3 bus1=728.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta model=1 
+New Storage.Storage2 phases=3 bus1=733.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta model=1 
+New Storage.Storage3 phases=3 bus1=737.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta model=1 
+New Storage.Storage4 phases=3 bus1=740.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta model=1 
+New Storage.Storage5 phases=3 bus1=718.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta model=1 
+New Storage.Storage6 phases=3 bus1=720.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta model=1 
+New Storage.Storage7 phases=3 bus1=722.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta model=1 
+New Storage.Storage8 phases=3 bus1=742.1.2.3 kv=4.8 pf=1 kWrated=300 kWhrated=2100 %stored=20 %reserve=20 effcurve=Effic state=idling conn=delta model=1 
+
+!New StorageController.BatCtrl Element=Transformer.SubXF Terminal=1 ElementList=[Storage1 Storage2 Storage3 Storage4 Storage5 Storage6 Storage7 Storage8] ModeDischarge=PeakShave kWTarget=500 ModeCharge=PeakShaveLow kWTargetLow=150 
+
+!New StorageController.BatCtrl Element=Transformer.SubXF Terminal=1 ElementList=[Storage1 Storage2 Storage3 Storage4 Storage5 Storage6 Storage7 Storage8] ModeDischarge=PeakShave kWTarget=100000 ModeCharge=PeakShaveLow kWTargetLow=150
+
+New StorageController.BatCtrl Element=Transformer.SubXF Terminal=1 ElementList=[Storage1 Storage2 Storage3 Storage4 Storage5 Storage6 Storage7 Storage8] ModeDischarge=PeakShave kWTarget=100000 ModeCharge=PeakShaveLow kWTargetLow=150 %kWBandLow=10
+
+New Monitor.Storage1_potencia  element=Storage.Storage1 terminal=1 mode=1
+New Monitor.Storage1_variables element=Storage.Storage1 terminal=1 mode=3
+New Monitor.Storage2_potencia  element=Storage.Storage2 terminal=1 mode=1
+New Monitor.Storage2_variables element=Storage.Storage2 terminal=1 mode=3
+New Monitor.Storage3_potencia  element=Storage.Storage3 terminal=1 mode=1
+New Monitor.Storage3_variables element=Storage.Storage3 terminal=1 mode=3
+New Monitor.Storage4_potencia  element=Storage.Storage4 terminal=1 mode=1
+New Monitor.Storage4_variables element=Storage.Storage4 terminal=1 mode=3
+New Monitor.Storage5_potencia  element=Storage.Storage5 terminal=1 mode=1
+New Monitor.Storage5_variables element=Storage.Storage5 terminal=1 mode=3
+New Monitor.Storage6_potencia  element=Storage.Storage6 terminal=1 mode=1
+New Monitor.Storage6_variables element=Storage.Storage6 terminal=1 mode=3
+New Monitor.Storage7_potencia  element=Storage.Storage7 terminal=1 mode=1
+New Monitor.Storage7_variables element=Storage.Storage7 terminal=1 mode=3
+New Monitor.Storage8_potencia  element=Storage.Storage8 terminal=1 mode=1
+New Monitor.Storage8_variables element=Storage.Storage8 terminal=1 mode=3
+New EnergyMeter.METER element=Transformer.SubXF terminal=2 
+
+New Monitor.L1_potencia element=Line.L1 terminal=1 mode=1
+New Monitor.L1_VI element=Line.L1 terminal=1 mode=0
+New Monitor.V799_VI element=Transformer.SubXF terminal=2 mode=0
+New Monitor.V799_potencia element=Transformer.SubXF terminal=2 mode=1
+Set DataPath=C:\Users\aptis\Desktop\37Bus\aptis\resultados\scenario_06_1_distributed_bess_controller
+
+
+set maxiterations=10000
+Set MaxControlIter=10000
+Set Eventlog=yes
+Export EventLog
+Set ControlMode=TIME
+
+Set mode=daily
+Set number=24
+Set Stepsize=1h
+Set DemandInterval=true
+Set overloadreport=true
+Set voltexceptionreport=true
+Set DIVerbose=true
+
+Solve
+CloseDI
+
+Export Voltages voltages.csv
+Export Overloads overloads.csv
+Export Losses losses.csv
+Export monitors all
