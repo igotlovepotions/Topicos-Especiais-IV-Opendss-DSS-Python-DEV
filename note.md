@@ -27,3 +27,9 @@ Defines the control mode for the inverter. It can be one of {GFM | GFL*}. By def
 GFM control mode disables any control action set by the InvControl device.
 
 entao realmente ele mata o invcontrol 
+
+
+
+n sei nem de onde eh deve ser do storage central
+
+[0, 0, 0, 0, 0, 0, 0, 0, 0, -0.191, -0.71, -1.0, -0.963, -0.955, -0.9776, -0.933, -0.585, 0.008, 0.633, 0.808 , 0.809, 0.760, 0.649,  0.512]
