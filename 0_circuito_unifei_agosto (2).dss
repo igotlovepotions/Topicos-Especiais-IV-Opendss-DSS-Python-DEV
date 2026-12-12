@@ -1,0 +1,158 @@
+
+
+!! Rede de distribuição elétrica da UNIFEI
+
+!!  A modelagem da rede UNIFEi no padrão OpenDSS é o resultado do 
+!!  trabalho de vários alunos:
+!!  Maik Sailva (graduação)
+!!  Fernanda Aline Cardosos e Silva
+!!  Moisés Goulart (Engenheiro Eletricista da UNIFEI, aluno de pós-graduação)
+!!  Alan Mendes Rodrigues (graduação)
+!!  Tales Renato de Lima Antônio (graduação
+!!  Vinícius Furlan Varsone (graduação)
+!!  Biel Baila Fortuny (pos-graduação) (trabalhou em ajustes do modelo entre dezembro de 2025 e 20 de agosto de 2026)
+
+
+!! Os loadshapes de carga e geração são o resultado da metodologia  
+!! desenvolvida pelos alunos Alan Mendes e Tales Renato de Lima Antônio:
+!! a partir de dados de medição de potência líquida da rede UNIFEI e de medição
+!! de geração solar de inversores do campus foi realizada a desagregação de dados,
+!! obtendo-se as curvas de geração e carga.   
+
+
+Clear ALL
+Set DefaultBaseFrequency=60
+set datapath= "D:\faculdade\2026\OpenDSS\Curso\Artigo_Ilhamento\REDE_UNIFEI_AGOSTO_2026"     // Trocar directorio
+
+!! ------------------   I - CIRCUITO   ----------------------
+
+!! ------------------   Circuito Equivalente Thevenin
+
+
+New Circuit.Rede_UNIFEI_julho Bus=PAC BasekV=13.8 PU=1.02 Phases=3 r0=5.9418 x0=4.2523 r1=1.9872 x1= 2.1310
+
+
+!! ------------------   Incorporação dos elementos: linhas, transformadores, cargas e geração distribuída
+
+Redirect 1_linhas_unifei_agosto.dss
+Redirect 2_trafos_unifei_agosto.dss
+Redirect 3_cargas_unifei_agosto.dss
+Redirect 4_geradores_pv_unifei_agosto.dss 
+Redirect 5_armazenamento_pv_unifei_agosto.dss
+
+!!------------------- II - INICIALIZANDO O ILHAMENTO DA REDE
+
+New InvControl.StoCtrl DERList=[Storage.storage_a3_nuevo PVSystem.pv_a3_carport] mode=GFM eventlog=yes
+
+
+!! ------------------ III - INSTALAÇÃO ENERGY METERS E MONITORS
+
+!New energymeter.Medidor_PAC_modificado element=line.L000 terminal=1 !PAC é o ponto de conexão com a rede de distribuidora de energia
+
+New energymeter.Medidor_MicroRede element = line.L302_microgrid terminal = 1 !energymeter da micro rede 
+
+New monitor.PAC_power_modificado element= line.L000 terminal=1 mode=1 ppolar=no
+
+New monitor.PAC_voltage_modificado element= line.L000 terminal=2 mode=0 
+
+New monitor.Carport_power element = line.LCarport terminal = 2  mode = 1 ppolar = no  
+
+Redirect 6_monitores_pv_system_unifei_agosto.dss
+
+Redirect 7_monitores_de_linha_unifei_agosto.dss
+
+New Monitor.StorageState3 element= Storage.Storage_A3_nuevo mode=3 !mode 3 for State Variables (PCElements only)
+
+New Monitor.PVSystem.pv_a3_carport element = PVSystem.pv_a3_carport mode=1
+
+
+!! ------------------  IV - CONFIGURAÇÃO DA SIMULAÇÂO
+
+Set VoltageBases = [13.8 0.44 0.22 0.38 0.127]
+CalcVoltageBases
+
+
+
+!! ------------------   Time Series Simulation (sŽrie temporal de 24h com passo de 1 minuto)
+
+Set Mode=Daily
+Set Stepsize=1m
+Set Number = 1140
+!Set MaxControlIter=30
+
+!! ------------------ V - SOLUÇÃO DO CIRCUITO - CÁLCULO DO FLUXO DE POTÊNCIA
+
+solve ! opeeração em modo conectado ; a bateria estava operando conforme a curva de despacho
+
+
+
+
+!! ------------------ V.2 - SOLUÇÃO DO ILHAMENTO 
+
+
+
+!--------- Abre a chave - operação ilhada da microrede
+
+Open Line.Sw1 terminal = 1 
+
+edit  Storage.Storage_A3_nuevo ControlMode = GFM State = Discharging dispmode=external
+
+set number = 180
+
+solve
+
+
+
+
+!--------- Fecha a chave
+
+edit storage.Storage_A3_nuevo State = discharging Controlmode=GFL dispmode = follow ! Volta a bateria para seguir a curva de despacho
+
+Close Line.Sw1 terminal=1
+
+set number= 120
+
+Solve
+
+
+!! ------------------ V - EXPORTAÇÃO DOS ARQUIVOS DOS MEDIDORES
+Export Meters
+
+Export monitors PAC_power_modificado
+
+Export monitors PAC_voltage_modificado
+
+Export monitors StorageState3
+
+Export monitors PVSystem.pv_a3_carport
+
+Redirect 8_export_linha_unifei_agosto.dss
+
+
+Redirect 9_export_pv_system_unifei_agosto.dss
+
+
+!! ------------------ VI - VISUALIZAÇÃO DOS ARQUIVOS DOS MEDIDORES
+
+Show monitor PAC_POWER_modificado
+
+Show monitor PAC_voltage_modificado
+
+Show monitor PV_System_A1
+
+
+!! ------------------ VII - PLOT DE GRÁFICOS
+
+Plot monitor object= PAC_power_modificado channels=(1 3 5 )
+Plot monitor object= PAC_voltage_modificado channels=(1 3 5 ) bases=(7967.43 7967.43 7967.43)
+
+
+!!Plot monitor object= pv_system_a1 channels=(1)
+
+!!Plot monitor object= pv_system_a1 channels=(2)
+
+!!Plot monitor object= pv_system_a1 channels=(3)
+
+!!Plot monitor object= pv_system_a1 channels=(4)
+
+!!Plot monitor object= pv_system_a1 channels=(2 )

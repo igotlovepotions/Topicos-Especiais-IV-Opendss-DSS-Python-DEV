@@ -1,0 +1,2 @@
+"Hour", "Undervoltages", "Min Voltage", "Overvoltage", "Max Voltage", "Min Bus", "Max Bus", "LV Undervoltages", "Min LV Voltage", "LV Overvoltage", "Max LV Voltage", "Min LV Bus", "Max LV Bus"
+20, 1, 0.921074308424175, 0, 1.02177054209897, 799, 799, 0, 1.05, 0, 0.93, , 

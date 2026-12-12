@@ -1,0 +1,23 @@
+Clear
+New Circuit.ieee37
+
+
+Redirect Vsource.dss
+Redirect LineCode.dss
+Redirect LoadShape.dss
+Redirect TShape.dss
+Redirect GrowthShape.dss
+Redirect XYcurve.dss
+Redirect TCC_Curve.dss
+Redirect Spectrum.dss
+Redirect meter\Transformers.dss
+Redirect Line.dss
+Redirect Load.dss
+Redirect Transformer.dss
+Redirect RegControl.dss
+Redirect Monitor.dss
+Redirect EnergyMeter.dss
+MakeBusList
+Redirect BusVoltageBases.dss  ! set voltage bases
+Buscoords BusCoords.dss
+GIScoords GISCoords.dss

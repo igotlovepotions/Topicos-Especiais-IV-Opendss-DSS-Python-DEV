@@ -1,0 +1,2 @@
+New "XYcurve.effic" Npts=4 Xarray=[0.1, 0.2, 0.4, 1, ] Yarray=[0.86, 0.9, 0.93, 0.97, ]
+New "XYcurve.pvst" Npts=4 Xarray=[0, 25, 75, 100, ] Yarray=[1.2, 1, 0.8, 0.6, ]

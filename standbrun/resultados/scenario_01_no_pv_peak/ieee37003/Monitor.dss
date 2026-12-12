@@ -1,0 +1,4 @@
+New "Monitor.l1_potencia" element=line.l1 terminal=1 mode=1
+New "Monitor.l1_vi" element=line.l1 terminal=1 mode=0
+New "Monitor.v799_vi" element=transformer.subxf terminal=2 mode=0
+New "Monitor.v799_potencia" element=transformer.subxf terminal=2 mode=1

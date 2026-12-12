@@ -66,3 +66,5 @@ Export Overloads overloads.csv
 Export Losses losses.csv
 Export Generators generators.csv
 Export monitors all
+
+Save Circuity

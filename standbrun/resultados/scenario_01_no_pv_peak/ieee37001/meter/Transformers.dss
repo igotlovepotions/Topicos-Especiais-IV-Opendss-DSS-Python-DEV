@@ -1,0 +1,1 @@
+New "Transformer.subxf" phases=3 windings=2 XHL=8 buses=[sourcebus, 799, ] conns=[delta, delta, ] kVs=[230, 4.8, ] kVAs=[2500, 2500, ] taps=[1, 1, ] wdg=1 %R=1 RdcOhms=179.86 wdg=2 %R=1 RdcOhms=0.078336
